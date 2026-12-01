@@ -463,6 +463,54 @@ framework.tools.shell = async function(target) {
     toolset.find('input[name="font-size"]').value = fontSize;
     toolset.find('input[name="line-height"]').value = lineHeight;
 }
+framework.tools.moveUp = function() {
+    var body = byId("iframe-editor").contentWindow.document.body;
+    var hosts = $(body.all(".host[shadow='true']"));
+    var selected = null;
+    hosts.forEach(host => {
+        var shadow = host.shadowRoot;
+        var element = shadow.lastElementChild;
+        if(selected === null) {
+            selected = element.hasAttribute('focus') && element.getAttribute('focus') === element.tagName.toLowerCase() ? element : element.find('[focus]');
+        }
+    });
+    console.log('475', hosts, selected);
+    var clone = selected.cloneNode(true);
+    var previousElementSibling = selected.previousElementSibling;
+    if(previousElementSibling) {
+        previousElementSibling.insertAdjacentHTML('beforeBegin', clone.outerHTML);
+        selected.remove();        
+    } else {
+        var parentElement = selected.parentElement;
+        var lastElementChild = parentElement.lastElementChild;
+        lastElementChild.insertAdjacentHTML('afterEnd', clone.outerHTML);
+        selected.remove();
+    }
+}
+framework.tools.moveDown = function() {
+    var body = byId("iframe-editor").contentWindow.document.body;
+    var hosts = $(body.all(".host[shadow='true']"));
+    var selected = null;
+    hosts.forEach(host => {
+        var shadow = host.shadowRoot;
+        var element = shadow.lastElementChild;
+        if(selected === null) {
+            selected = element.hasAttribute('focus') && element.getAttribute('focus') === element.tagName.toLowerCase() ? element : element.find('[focus]');
+        }
+    });
+    console.log('475', hosts, selected);
+    var clone = selected.cloneNode(true);
+    var nextElementSibling = selected.nextElementSibling;
+    if(nextElementSibling) {
+        nextElementSibling.insertAdjacentHTML('afterEnd', clone.outerHTML);
+        selected.remove();        
+    } else {
+        var parentElement = selected.parentElement;
+        var firstElementChild = parentElement.firstElementChild;
+        firstElementChild.insertAdjacentHTML('beforeBegin', clone.outerHTML);
+        selected.remove();
+    }    
+}
 
 window.tools = {};
 

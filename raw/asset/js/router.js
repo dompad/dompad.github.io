@@ -58,7 +58,7 @@ String.prototype.router = async function(params) {
 
             //is.iframe(window) ? alert("Router.js 84") : null;
             //is.iframe(window) ? alert("Router.js 85") : null;
-            window.view ? await view(route) : null;
+            var routebang = window.view ? await view(route) : null;
             //is.iframe(window) ? alert("Router.js 86") : null;
 
             route = window.paths = window.route = rout.e(url.hash ? url.hash.split('#')[1] : goto + url.search + url.hash);
@@ -77,11 +77,12 @@ String.prototype.router = async function(params) {
             if (!pop && !["blob:"].includes(window.location.protocol)) {
 
                 const hash = window.hub ? "/#" : "";
-                const link = hash + (route.hash.length > 0 ? route.hash.split('#')[1] : route.path) + route.search;
+                const link = routebang ? (routebang.path + routebang.search) : (hash + (route.hash.length > 0 ? route.hash.split('#')[1] : route.path) + route.search);
                 0 < 1 ? console.log(66, {
                     hash,
                     link,
-                    route
+                    route,
+                    routebang
                 }) : null;
                 document.body.dataset.path = route.path;
                 history.pushState(link, '', link);               

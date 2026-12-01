@@ -51,7 +51,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             });
                         }
                     }
-                    //route.search = "";
+                    route.search = "";
                 }
             }
         }
@@ -2395,6 +2395,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             }, {
                                 cache: "reload"
                             }).then(p) : null;
+                            console.log(2398, {route});
                             resolve(route);
                         }                        
                     }
