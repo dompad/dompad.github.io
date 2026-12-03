@@ -32,8 +32,8 @@ window.mvc.m ? null : (window.mvc.m = model = {
             //feed.innerHTML = "";
 
             console.log(861, feed, feed.nextElementSibling);
-            var template = feed.nextElementSibling.content;
-            var limit = template.children.length;
+            //var template = feed.nextElementSibling.content;
+            var limit = feed.children.length;
             //var media = feed.getAttribute('media');
             var json = is.json(media) ? JSON.parse(media) : [media];
             0 < 1 ? console.log(63, {
@@ -287,45 +287,34 @@ window.mvc.m ? null : (window.mvc.m = model = {
                     }) : null;
                 }
 
-                if (media === "pages") {
+                if (media === "posts") {
                     //var json = await ajax('raw/posts/posts.json')
                     var posts = [];
-                    if (is.iframe(window)) {
-                        var user = await github.user.get();
-                        posts = await github.repos.contents({
-                            owner: user.login,
-                            path: '/raw/posts/posts.json',
-                            repo: window.parent.GET[1]
-                        }, {
-                            accept: "application/vnd.github.raw"
-                        });
-                    } else {
-                        try {
-                            posts = JSON.parse(await ajax('raw/posts/posts.json'));
-                        } catch (e) {
-                            console.log(e);
-                        }
+                    try {
+                        posts = JSON.parse(await ajax('raw/posts/posts.json'));
+                    } catch (e) {
+                        console.log(e);
                     }
-                    console.log(204, posts);
+                    console.log(204, posts.length);
 
                     if (posts.length > 0) {
 
                         var p = 0;
                         var html = "";
 
-                        posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
+                        //posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
                         console.log(212, posts);
 
                         do {
 
                             var post = posts[p];
-                            var elem = 0 > 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
+                            var elem = 0 < 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
                             console.log(205, elem, feed);
 
                             var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
-                            var title = elem.find('[data-value="post.title"]') || elem.find('[placeholder="Title"]');
+                            var title = elem.find("[data-name='title']");
                             var description = elem.find('[data-value="post.description"]') || elem.find('[data-value="post.description"]');
-                            var picture = elem.find('[data-value="post.image"]') || elem.find('picture img');
+                            var picture = elem.find('[data-name="image"]');
 
                             0 < 1 ? console.log(57, {
                                 title,
@@ -340,13 +329,9 @@ window.mvc.m ? null : (window.mvc.m = model = {
                                 description && post.description ? description.textContent = post.description : null;
                                 if (picture && post.image) {
                                     picture.dataset.src = post.image.startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
-                                    picture.src = post.image.startsWith('blob:') ? await github.raw.blob({
-                                        owner: user.login,
-                                        resource: 'raw/posts/' + post.slug + '/image.jpeg',
-                                        repo: window.parent.GET[1]
-                                    }, {
-                                        accept: "application/vnd.github.raw"
-                                    }) : null;
+                                    var el = document.createElement("img");
+                                    el.src = post.image;
+                                    picture.innerHTML = el.outerHTML;
                                 }
                             }
 
@@ -544,7 +529,7 @@ window.mvc.m ? null : (window.mvc.m = model = {
                 }
             }
 
-            //console.log(htmls);
+            console.log(533, html);
             return html;
         }
     }
@@ -592,27 +577,14 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
 
         var page = route.page;
         var vp = dom.body.find('[data-page="' + page + '"]');
+        vp ? vp = vp.shadowRoot.lastElementChild : null;
 
-        0 > 1 ? console.log(108, {
+        0 < 1 ? console.log(108, {
             route,
             vp
         }) : null;
 
         if (vp) {
-
-            //MODIFIER
-            if (0 < 1) {
-                if (is.iframe(window)) {
-                    var TEG = window.parent.GET;
-                    if (TEG.length > 3 && TEG[0] === "dashboard" && TEG[2] === "build" && TEG[3] === "er") {
-                        dom.body.dataset.router = "disabled";
-                    } else {
-                        dom.body.removeAttribute('data-router');
-                    }
-                } else {
-                    vp.removeAttribute('data-router');
-                }
-            }
 
             //PLACEHOLDERS
             var el = $(dom.body.all('[data-value="cart.quantity"]'));
@@ -630,7 +602,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
 
             //MEDIA FEED
             var feeds = vp.all('[media]');
-            0 > 1 ? console.log(307, {
+            0 < 1 ? console.log(307, {
                 vp,
                 feeds
             }) : null;
@@ -639,7 +611,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                 if (feeds.length > 0) {
                     do {
                         var feed = feeds[i];
-                        feed.innerHTML = "";
+                        //feed.innerHTML = "";
                         var html = await model.feed.media(feed, feed.getAttribute('media'));
                         0 < 2 ? console.log(91, {
                             html
