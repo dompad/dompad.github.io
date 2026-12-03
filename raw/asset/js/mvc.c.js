@@ -2897,8 +2897,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                 //MEDIA
                 try {
                     var data = await github.repos.contents({
-                        owner: owner.login,
-                        repo: GET[1],
+                        owner: GET[1],
+                        repo: GET[2],
                         path: "/raw/pages/pages.json"
                     });
                     var j = JSON.parse(atob(data.content));
@@ -2924,8 +2924,9 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                 rows = 0 > 1 ? json : Array.from(new Set(json.map(e => JSON.stringify(e)))).map(e => JSON.parse(e));
                 var inc = j.some(item => (JSON.stringify(item) === JSON.stringify(row)));
                 var str1 = JSON.stringify(rows, null, 4);
+                console.log(2927, {exists});
 
-                if (exists === true && GET.length === 4) {
+                if (exists === true && GET.length === 5) {
 
                     alert("This page already exists");
 
@@ -2934,8 +2935,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     //PUSH
                     var params = {
                         message: 'Create "' + title + ' Page',
-                        repo: GET[1],
-                        owner: owner.login
+                        repo: GET[2],
+                        owner: GET[1]
                     };
                     var array = [{
                         content: str1,
@@ -2963,7 +2964,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                                 path: "raw/pages" + (slug === "/" ? "" : slug.replace('*', '_')) + "/" + filename,
                             });
                         }
-                    } else {
+                    } 
+                    else {
                         var img = form.find('[data-value="social.preview"]');
                         if (img.dataset.filename) {
                             var filename = img.dataset.filename;
@@ -2978,7 +2980,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     });
                     //alert('Pushing page to Git...');
                     await github.crud.update(params, array);
-                    "/dashboard/:get/pages/".router();
+                    "/dashboard/:get/:get/pages/".router();
 
                 }
             } else {
@@ -2991,8 +2993,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
 
             try {
                 var res = await github.repos.contents({
-                    owner: owner.login,
-                    repo: GET[1],
+                    owner: GET[1],
+                    repo: GET[2],
                     path: "/raw/pages/pages.json"
                 }, {
                     accept: "application/vnd.github.raw",
@@ -3053,8 +3055,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             if (0 < 1) {
                 var params = {
                     message: "Delete " + titles + " from Pages",
-                    repo: GET[1],
-                    owner: window.owner.login
+                    repo: GET[2],
+                    owner: GET[1]
                 };
                 var array = [{
                     content: JSON.stringify(pages, null, 4),
@@ -3091,7 +3093,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             }, ["No", "Yes"]);
                 if(confirm) {
                     await github.crud.update(params, array);
-                    ('/dashboard/:get/pages/').router();
+                    ('/dashboard/:get/:get/pages/').router();
                 }
             }
         },

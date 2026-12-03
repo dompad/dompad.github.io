@@ -577,7 +577,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
 
         var page = route.page;
         var vp = dom.body.find('[data-page="' + page + '"]');
-        vp ? vp = vp.shadowRoot.lastElementChild : null;
+        vp && vp.shadowRoot ? vp = vp.shadowRoot.lastElementChild : null;
 
         0 < 1 ? console.log(108, {
             route,

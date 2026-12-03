@@ -254,7 +254,7 @@ window.rout.ed.bang = async(route)=>{
             var check = route.page && (route.page.includes(rs[i].dataset.page) || (rout.ed.dir(route.page).length === rout.ed.dir(rs[i].dataset.page).length && rs[i].dataset.page.endsWith('*')));
             //console.log(210, route.page, rs[i].dataset.page, check);
             if (check) {
-                console.log(307, 'activate', rs[i].dataset.page, rs[i], route.page);
+                //console.log(307, 'activate', rs[i].dataset.page, rs[i], route.page);
                 if (!rs[i].getAttribute('data-active') && route.page.includes(rs[i].dataset.page)) {
                     rs[i].dataset.active = true;
                 }
@@ -493,7 +493,7 @@ window.rout.ing = (pgs,href,GOT,n)=>{
       return a.localeCompare(b);           // standard alphabetical sort
     });
     var l = checked[checked.length - 1];
-    0 < 1 ? console.log(385, {
+    0 > 1 ? console.log(385, {
         ed,
         checked,
         l
