@@ -313,7 +313,7 @@ window.mvc.m ? null : (window.mvc.m = model = {
 
                             var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
                             var title = elem.find("[data-name='title']");
-                            var description = elem.find('[data-value="post.description"]') || elem.find('[data-value="post.description"]');
+                            var description = elem.find('[data-name="description"]');
                             var picture = elem.find('[data-name="image"]');
 
                             0 < 1 ? console.log(57, {
