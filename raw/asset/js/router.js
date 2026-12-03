@@ -573,9 +573,27 @@ async function viewPage(vp) {
                                     var date = child.find("[data-name='date']"); 
                                     if(j) {
                                         console.log(556, {c, child, j}, {category, title, date});
+                                        if(j.image && image) {
+                                            try {
+                                                var img = await github.raw.blob({
+                                                    owner: window.parent.GET[1],
+                                                    repo: window.parent.GET[2],
+                                                    resource: j.image
+                                                });
+                                                var el = document.createElement("img");
+                                                el.src = img;
+                                                image.innerHTML = el.outerHTML;
+                                            } catch(e) {
+                                                
+                                            }
+                                            function getExt(url) {
+                                                const urlObj = new URL(url, 'https://example.com');
+                                                return urlObj.pathname.split('.').pop();
+                                            }
+                                        }
                                         j.category && category ? category.textContent = j.category : null;
                                         j.title && title ? title.textContent = j.title : null;
-                                        j.date && date ? date.textContent = j.date : null;
+                                        j.date && date ? date.textContent = j.date : date.textContent = "";
                                     } else {
                                         image.innerHTML = "";
                                         category.textContent = "";

@@ -721,7 +721,14 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             var clone = elem.cloneNode(true);
             console.log(821, {editor, popup, selected});
 
-            clone.setAttribute('focus', tagName);
+            if(clone.find("[media]")) {
+                $(clone.all("[data-name='image']")).html("");
+                $(clone.all("[data-name='title']")).html("");
+                $(clone.all("[data-name='category']")).html("");
+                $(clone.all("[data-name='date']")).html("");
+            }
+
+            //clone.setAttribute('focus', tagName);
             //$(clone.all('text')).attr('contenteditable', true);
             const shadow = selected.attachShadow({mode: 'open'});
 
@@ -738,6 +745,60 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             build.setAttribute("href", "/raw/asset/css/builder.css");
             
             shadow.innerHTML = clone.outerHTML;
+            if(shadow.lastElementChild.find('[media]')) {
+                var media = shadow.lastElementChild.find("[media]");
+                var type = media.getAttribute("media");
+                var asset = type;
+                asset = ["audio", "photo", "video"].includes(asset) ? "media/" + type : type;
+                var children = media.children;
+                try {
+                    var json = await github.raw.git("/" + window.parent.GET[1] + "/" + window.parent.GET[2] + "/main/raw/" + asset + "/" + type + ".json" );
+                } catch(e) {
+                    
+                }
+                if(children.length > 0) {
+                    var c = 0;
+                    do {
+                        var child = children[c];
+                        var j = json[c];
+                        var image = child.find("[data-name='image']");
+                        var category = child.find("[data-name='category']");
+                        var title = child.find("[data-name='title']");
+                        var date = child.find("[data-name='date']"); 
+                        if(j) {
+                            console.log(556, {c, child, j}, {category, title, date});
+                            if(j.image && image) {
+                                try {
+                                    var img = await github.raw.blob({
+                                        owner: window.parent.GET[1],
+                                        repo: window.parent.GET[2],
+                                        resource: j.image
+                                    });
+                                    var el = document.createElement("img");
+                                    el.src = img;
+                                    image.innerHTML = el.outerHTML;
+                                } catch(e) {
+                                    
+                                }
+                                function getExt(url) {
+                                    const urlObj = new URL(url, 'https://example.com');
+                                    return urlObj.pathname.split('.').pop();
+                                }
+                            }
+                            j.category && category ? category.textContent = j.category : null;
+                            j.title && title ? title.textContent = j.title : null;
+                            j.date && date ? date.textContent = j.date : date.textContent = "";
+                        } else {
+                            image.innerHTML = "";
+                            category.textContent = "";
+                            title.textContent = "";
+                            date.textContent = "";
+                        }
+                        c++;
+                    } while(c < children.length);
+                }
+                console.log(539, {media, type});
+            }
             shadow.prepend(framework.css.render(shadow));
             shadow.prepend(build);
             shadow.prepend(cssgg);

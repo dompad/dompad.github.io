@@ -156,7 +156,7 @@
     }
 
     card > section {
-        /* flex-wrap: wrap; */
+        flex-wrap: wrap;
         place-items: flex-start;
     }
 
