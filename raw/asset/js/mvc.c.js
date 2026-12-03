@@ -3330,13 +3330,15 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             var slug = title.replaceAll(/[^\w ]/g, "").replaceAll(' ', '-').toLowerCase();
             var description = form.find('[data-after="Description"]').closest('box').find('textarea').value.length > 0 ? form.find('[data-after="Description"]').closest('box').find('textarea').value : null;
             var body = form.find('[contenteditable]').innerHTML.length > 0 ? form.find('[contenteditable]').innerHTML : "";
+            var created = Math.floor(Date.now() / 1000);
 
             console.log({
                 title,
                 category,
                 slug,
                 image,
-                body
+                body,
+                created
             });
 
             if (body && description && image && title) {
@@ -3345,7 +3347,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     description,
                     image: image.startsWith("data:") ? "/raw/posts/" + slug + "/image." + extFromURI(image) : image,
                     slug,
-                    title
+                    title,
+                    created
                 }
 
                 var category = form.find('[data-after="Category"]').closest('box').find('dropdown [placeholder]').textContent.length > 0 ? form.find('[data-after="Category"]').closest('box').find('dropdown [placeholder]').textContent : null;
