@@ -23,8 +23,9 @@ window.mvc.m ? null : (window.mvc.m = model = {
         }
     },
     feed: {
-        media: async function mediaFeed(feed, media) {
-
+        media: async function mediaFeed(feed) {
+            var media = feed.getAttribute("media");
+            var id = feed.dataset.id;
             var htmls = [];
             var html = '';
 
@@ -43,492 +44,519 @@ window.mvc.m ? null : (window.mvc.m = model = {
                 win
             }) : null;
 
-            if (json.length === 1) {
-                media = json[0];
-                //console.log(878, media);
-                if (media === "audio") {
-                    //var json = await ajax('raw/posts/posts.json')
-                    var posts = [];
-                    if (is.iframe(window)) {
-                        var user = await github.user.get();
-                        posts = await github.repos.contents({
-                            owner: window.parent.GET[1],
-                            path: '/raw/media/audio/audio.json',
-                            repo: window.parent.GET[2]
-                        }, {
-                            accept: "application/vnd.github.raw"
-                        });
-                    } else {
-                        try {
-                            posts = JSON.parse(await ajax('/raw/media/audio/audio.json'));
-                        } catch (e) {
-                            console.log(e);
-                        }
-                    }
-                    console.log(204, posts);
-
-                    if (posts.length > 0) {
-
-                        var p = 0;
-                        var html = "";
-
-                        posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
-                        console.log(212, posts);
-
-                        do {
-
-                            var post = posts[p];
-                            var elem = 0 > 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
-                            console.log(205, elem, feed);
-
-                            var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
-                            var title = elem.find('[data-value="post.title"]') || elem.find('[placeholder="Title"]');
-                            var description = elem.find('[data-value="post.description"]') || elem.find('[data-value="post.description"]');
-                            var picture = elem.find('[data-value="post.image"]') || elem.find('picture img');
-
-                            0 < 1 ? console.log(57, {
-                                title,
-                                post,
-                                picture
-                            }) : null;
-
-                            if (post) {
-                                feed.dataset.slug && post.slug ? elem.dataset.href = feed.dataset.slug.replace('*', post.slug) : null;
-                                date && post.date ? (date.textContent = post.date ? date.textContent = mvc.m.date.time(post.date) : date.remove()) : null;
-                                title && post.title ? title.textContent = post.title : null;
-                                description && post.description ? description.textContent = post.description : null;
-                                if (picture && post.image) {
-                                    picture.dataset.src = post.image.startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
-                                    picture.src = post.image.startsWith('blob:') ? await github.raw.blob({
-                                        owner: user.login,
-                                        resource: '/raw/media/audio/' + post.slug + '/image.jpg',
-                                        repo: window.parent.GET[1]
-                                    }, {
-                                        accept: "application/vnd.github.raw"
-                                    }) : null;
-                                } else {
-                                    picture.dataset.src = picture.src = await github.raw.blob({
-                                        owner: user.login,
-                                        resource: '/raw/media/audio/' + post.slug + '/image.jpg',
-                                        repo: window.parent.GET[1]
-                                    }, {
-                                        accept: "application/vnd.github.raw"
-                                    });                                            
-                                }
-                            }
-
-                            html += elem.outerHTML;
-
-                            p++;
-
-                        } while (p < limit);
-
-                        //feed.innerHTML = html;
-
-                    }
-
-                    console.log(37, {
-                        feed,
-                        media,
-                        posts
-                    });
-                }
-                        
-                if (media === "merch") {
-                    //var json = await ajax('raw/posts/posts.json')
-                    var posts = [];
-                    if (win.self !== win.top) {
-                        var user = await github.user.get();
-                        posts = await github.repos.contents({
-                            owner: user.login,
-                            path: '/raw/merch/merch.json',
-                            repo: window.parent.GET[1]
-                        }, {
-                            accept: "application/vnd.github.raw"
-                        });
-                        0 < 1 ? console.log(890, {
-                            posts,
-                            template
-                        }) : null;
-                    } else {
-                        try {
-                            var res = await ajax('raw/merch/merch.json')
-                            posts = JSON.parse(res);
-                        } catch (e) {
-                            console.log(e);
-                        }
-                    }
-
-                    //var ancestors = posts.filter(row=>rout.ed.dir(row.slug).length === 1);
-                    var ancestors = posts.filter(row=>rout.ed.dir(row.slug).length === 1).sort((a,b)=>b.created - a.created);//.filter(o=>o.pricing ? o.pricing : null)
-                    console.log(164, ancestors);
-
-                    if (ancestors.length > 0) {
-
-                        var p = 0;
-                        var html = "";
-
-                        do {
-
-                            var post = ancestors[p];
-
-                            0 > 1 ? console.log(70, {
-                                template
-                            }) : null;
-                            var elem = 0 < 1 ? template.children[p].cloneNode(true) : template.firstElementChild.cloneNode(true);
-                            0 > 1 ? console.log(132, {
-                                ancestors,
-                                post,
-                                elem
-                            }) : null;
-
-                            if (post && elem) {
-
-                                var descendants = posts.filter(function(row) {
-                                    var dir = rout.ed.dir(row.slug);
-                                    return dir.length > 1 && dir[0] === post.slug
-                                });
-
-                                0 < 1 ? console.log(57, {
-                                    post,
-                                    descendants,
-                                    posts
-                                }) : null;
-
-                                if (win.self !== win.top && dom.body.getAttribute('buildable')) {
-                                    //console.log(178, 'buildable', p);
-                                    elem.dataset.id = Crypto.uid.create(1);
-                                }
-
-                                var picture = elem.find('picture');
-                                var image = picture.find('img');
-                                0 < 1 ? console.log(94, {
-                                    elem,
-                                    image,
-                                    post
-                                }) : null;
-                                if (win.self !== win.top && image) {
-                                    var obj = {
-                                        owner: window.parent.owner.login,
-                                        repo: window.webmanifest.short_name,
-                                        resource: post.images[0]
-                                    };
-                                    image.src = await github.raw.blob(obj);
-                                    0 > 1 ? console.log(101, {
-                                        obj,
-                                        src: image.src
-                                    }) : null;
-                                } else {
-                                    if (!image) {
-                                        var image = win.self.document.createElement('img');
-                                    }
-                                    image.src = post.images[0];
-                                    picture.innerHTML = image.outerHTML;
-                                }
-                                //image && post.images ? image.src = post.images[0] : null;
-
-                                elem.dataset.display = "flex";
-                                elem.dataset.href = "/shop/merch/" + post.slug;
-
-                                var date = elem.find('[data-value="post.date"], [placeholder="Date"]');
-                                date && post.date ? date.textContent = post.date : null;
-
-                                var title = elem.find('[data-value="post.title"], [placeholder="Title"]');
-                                title && post.title ? title.textContent = post.title : null;
-
-                                var description = elem.find('[data-value="post.description"], [placeholder="Description"]');
-                                description && post.description ? description.textContent = post.description : null;
-
-                                var pricing = elem.find('[data-value="post.pricing"]');
-                                function th(row) {
-                                    return rout.ed.dir(row.slug)[0] === rout.ed.dir(post.slug)[0]
-                                };
-                                var prices = posts.filter(th)
-                                console.log(75, {prices, title});
-                                if (prices.length > 1) {
-                                    console.log(250, title, post.slug, {pricing, prices});
-                                    var ListPrice = "299.99";
-                                    var SalePrice = "399.99";
-                                    pricing.textContent = '$' + ListPrice + (SalePrice ? ' - $' + SalePrice : '');
-                                } else {
-                                    console.log(256, title, post.slug, {pricing, prices});
-                                    pricing.textContent = '$' + ListPrice;
-                                }
-
-                                html += elem.outerHTML;
-
-                                //feed.insertAdjacentHTML('beforeend', elem.outerHTML);
-
-                            } else {
-
-                                if (win.self !== win.top && dom.body.getAttribute('buildable')) {
-                                    //console.log(178, 'buildable', p)
-                                    html += elem.outerHTML;
-                                    //feed.insertAdjacentHTML('beforeend', elem.outerHTML);
-                                }
-
-                            }
-                            //console.log(p);
-
-                            p++;
-
-                        } while (p < limit);
-
-                        //feed.innerHTML = html;
-
-                    }
-
-                    htmls.push(html);
-
-                    0 > 1 ? console.log(115, {
-                        feed,
-                        media,
-                        posts
-                    }) : null;
-                }
-
-                if (media === "posts") {
-                    //var json = await ajax('raw/posts/posts.json')
-                    var posts = [];
+            if(id) {
+                var pre = id.split(":")[0];
+                var pst = id.split(":")[1];
+                if(pre === "slug") {
+                    var slug = route.GOT[pst];
                     try {
-                        posts = JSON.parse(await ajax('raw/posts/posts.json'));
+                        var htm = await ajax('raw/posts/' + slug + '/index.html');
+                        var doc = new DOMParser().parseFromString(htm, "text/html");
+                        
+                        var body = doc.body;                        
+                        var title = doc.head.find("title").textContent;
+                        var description = doc.head.find('[name="description"]');                        
+                        var picture = feed.find('[name="image"]');
+                        
+                        title && feed.find("[data-name='title']") ? feed.find("[data-name='title']").textContent = title : null;
+                        description && feed.find("[data-name='description']") ? feed.find("[data-name='description']").textContent = description : null;
+                        body && feed.find("[data-name='body']") ? feed.find("[data-name='body']").innerHTML = body.innerHTML : null;
+                        
+                        console.log(59, {doc, body, title, description, picture});
+                        var html = feed.outerHTML;
                     } catch (e) {
                         console.log(e);
                     }
-                    console.log(204, posts.length);
-
-                    if (posts.length > 0) {
-
-                        var p = 0;
-                        var html = "";
-
-                        //posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
-                        console.log(212, posts);
-
-                        do {
-
-                            var post = posts[p];
-                            var elem = 0 < 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
-                            console.log(205, elem, feed);
-
-                            var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
-                            var title = elem.find("[data-name='title']");
-                            var description = elem.find('[data-name="description"]');
-                            var picture = elem.find('[data-name="image"]');
-
-                            0 < 1 ? console.log(57, {
-                                title,
-                                post,
-                                picture
-                            }) : null;
-
-                            if (post) {
-                                feed.dataset.slug && post.slug ? elem.dataset.href = feed.dataset.slug.replace('*', post.slug) : null;
-                                date && post.date ? (date.textContent = post.date ? date.textContent = mvc.m.date.time(post.date) : date.remove()) : null;
-                                title && post.title ? title.textContent = post.title : null;
-                                description && post.description ? description.textContent = post.description : null;
-                                if (picture && post.image) {
-                                    picture.dataset.src = post.image.startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
-                                    var el = document.createElement("img");
-                                    el.src = post.image;
-                                    picture.innerHTML = el.outerHTML;
-                                }
-                            }
-
-                            html += elem.outerHTML;
-
-                            p++;
-
-                        } while (p < limit);
-
-                        //feed.innerHTML = html;
-
-                    }
-
-                    console.log(37, {
-                        feed,
-                        media,
-                        posts
-                    });
                 }
-
-                if (media === "photo") {
-                    //var json = await ajax('raw/posts/posts.json')
-                    var posts = [];
-                    if (is.iframe(window)) {
-                        var user = await github.user.get();
-                        posts = await github.repos.contents({
-                            owner: user.login,
-                            path: '/raw/media/photo/photo.json',
-                            repo: window.parent.GET[1]
-                        }, {
-                            accept: "application/vnd.github.raw"
-                        });
-                    } else {
-                        try {
-                            posts = JSON.parse(await ajax('/raw/media/photo/photo.json'));
-                        } catch (e) {
-                            console.log(e);
-                        }
-                    }
-                    console.log(204, posts);
-
-                    if (posts.length > 0) {
-
-                        var p = 0;
-                        var html = "";
-
-                        posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
-                        console.log(212, posts);
-
-                        do {
-
-                            var post = posts[p];
-                            var elem = 0 > 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
-                            //console.log(205, elem, feed);
-
-                            var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
-                            var title = elem.find('[data-value="post.title"]') || elem.find('[placeholder="Title"]');
-                            var description = elem.find('[data-value="post.description"]') || elem.find('[data-value="post.description"]');
-                            var picture = elem.find('[data-value="post.image"]') || elem.find('picture img');
-
-                            0 > 1 ? console.log(57, {
-                                title,
-                                post,
-                                picture
-                            }) : null;
-
-                            if (post) {
-                                feed.dataset.slug && post.slug ? elem.dataset.href = feed.dataset.slug.replace('*', post.slug) : null;
-                                date && post.date ? (date.textContent = post.date ? date.textContent = mvc.m.date.time(post.date) : date.remove()) : null;
-                                title && post.title ? title.textContent = post.title : null;
-                                description && post.description ? description.textContent = post.description : null;
-                                if (picture && post.image) {
-                                    picture.dataset.src = post.image[0].startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
-                                    picture.src = post.image[0].startsWith('blob:') ? await github.raw.blob({
-                                        owner: user.login,
-                                        resource: '/raw/media/photo/' + post.slug + '/image.jpg',
-                                        repo: window.parent.GET[1]
-                                    }, {
-                                        accept: "application/vnd.github.raw"
-                                    }) : post.image[0];
-                                } else {
-                                    picture.dataset.src = picture.src = await github.raw.blob({
-                                        owner: user.login,
-                                        resource: '/raw/media/photo/' + post.slug + '/image.jpg',
-                                        repo: window.parent.GET[1]
-                                    }, {
-                                        accept: "application/vnd.github.raw"
-                                    });                                            
-                                }
+            } else {
+                if (json.length === 1) {
+                    media = json[0];
+                    //console.log(878, media);
+                    if (media === "audio") {
+                        //var json = await ajax('raw/posts/posts.json')
+                        var posts = [];
+                        if (is.iframe(window)) {
+                            var user = await github.user.get();
+                            posts = await github.repos.contents({
+                                owner: window.parent.GET[1],
+                                path: '/raw/media/audio/audio.json',
+                                repo: window.parent.GET[2]
+                            }, {
+                                accept: "application/vnd.github.raw"
+                            });
+                        } else {
+                            try {
+                                posts = JSON.parse(await ajax('/raw/media/audio/audio.json'));
+                            } catch (e) {
+                                console.log(e);
                             }
-
-                            html += elem.outerHTML;
-
-                            p++;
-
-                        } while (p < limit);
-
-                        //feed.innerHTML = html;
-
-                    }
-
-                    console.log(37, {
-                        feed,
-                        media,
-                        posts
-                    });
-                }
-
-                if (media === "video") {
-                    //var json = await ajax('raw/posts/posts.json')
-                    var posts = [];
-                    if (is.iframe(window)) {
-                        var user = await github.user.get();
-                        posts = await github.repos.contents({
-                            owner: user.login,
-                            path: '/raw/media/video/video.json',
-                            repo: window.parent.GET[1]
-                        }, {
-                            accept: "application/vnd.github.raw"
-                        });
-                    } else {
-                        try {
-                            posts = JSON.parse(await ajax('/raw/media/video/video.json'));
-                        } catch (e) {
-                            console.log(e);
                         }
+                        console.log(204, posts);
+    
+                        if (posts.length > 0) {
+    
+                            var p = 0;
+                            var html = "";
+    
+                            posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
+                            console.log(212, posts);
+    
+                            do {
+    
+                                var post = posts[p];
+                                var elem = 0 > 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
+                                console.log(205, elem, feed);
+    
+                                var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
+                                var title = elem.find('[data-value="post.title"]') || elem.find('[placeholder="Title"]');
+                                var description = elem.find('[data-value="post.description"]') || elem.find('[data-value="post.description"]');
+                                var picture = elem.find('[data-value="post.image"]') || elem.find('picture img');
+    
+                                0 < 1 ? console.log(57, {
+                                    title,
+                                    post,
+                                    picture
+                                }) : null;
+    
+                                if (post) {
+                                    feed.dataset.slug && post.slug ? elem.dataset.href = feed.dataset.slug.replace('*', post.slug) : null;
+                                    date && post.date ? (date.textContent = post.date ? date.textContent = mvc.m.date.time(post.date) : date.remove()) : null;
+                                    title && post.title ? title.textContent = post.title : null;
+                                    description && post.description ? description.textContent = post.description : null;
+                                    if (picture && post.image) {
+                                        picture.dataset.src = post.image.startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
+                                        picture.src = post.image.startsWith('blob:') ? await github.raw.blob({
+                                            owner: user.login,
+                                            resource: '/raw/media/audio/' + post.slug + '/image.jpg',
+                                            repo: window.parent.GET[1]
+                                        }, {
+                                            accept: "application/vnd.github.raw"
+                                        }) : null;
+                                    } else {
+                                        picture.dataset.src = picture.src = await github.raw.blob({
+                                            owner: user.login,
+                                            resource: '/raw/media/audio/' + post.slug + '/image.jpg',
+                                            repo: window.parent.GET[1]
+                                        }, {
+                                            accept: "application/vnd.github.raw"
+                                        });                                            
+                                    }
+                                }
+    
+                                html += elem.outerHTML;
+    
+                                p++;
+    
+                            } while (p < limit);
+    
+                            //feed.innerHTML = html;
+    
+                        }
+    
+                        console.log(37, {
+                            feed,
+                            media,
+                            posts
+                        });
                     }
-                    console.log(204, posts);
-
-                    if (posts.length > 0) {
-
-                        var p = 0;
-                        var html = "";
-
-                        posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
-                        console.log(212, posts);
-
-                        do {
-
-                            var post = posts[p];
-                            var elem = 0 > 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
-                            console.log(205, elem, feed);
-
-                            var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
-                            var title = elem.find('[data-value="post.title"]') || elem.find('[placeholder="Title"]');
-                            var description = elem.find('[data-value="post.description"]') || elem.find('[data-value="post.description"]');
-                            var picture = elem.find('[data-value="post.image"]') || elem.find('picture img');
-
-                            0 < 1 ? console.log(57, {
-                                title,
-                                post,
-                                picture
+                            
+                    if (media === "merch") {
+                        //var json = await ajax('raw/posts/posts.json')
+                        var posts = [];
+                        if (win.self !== win.top) {
+                            var user = await github.user.get();
+                            posts = await github.repos.contents({
+                                owner: user.login,
+                                path: '/raw/merch/merch.json',
+                                repo: window.parent.GET[1]
+                            }, {
+                                accept: "application/vnd.github.raw"
+                            });
+                            0 < 1 ? console.log(890, {
+                                posts,
+                                template
                             }) : null;
-
-                            if (post) {
-                                feed.dataset.slug && post.slug ? elem.dataset.href = feed.dataset.slug.replace('*', post.slug) : null;
-                                date && post.date ? (date.textContent = post.date ? date.textContent = mvc.m.date.time(post.date) : date.remove()) : null;
-                                title && post.title ? title.textContent = post.title : null;
-                                description && post.description ? description.textContent = post.description : null;
-                                if (picture && post.image) {
-                                    picture.dataset.src = post.image.startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
-                                    picture.src = post.image.startsWith('blob:') ? await github.raw.blob({
-                                        owner: user.login,
-                                        resource: '/raw/media/video/' + post.slug + '/image.jpg',
-                                        repo: window.parent.GET[1]
-                                    }, {
-                                        accept: "application/vnd.github.raw"
+                        } else {
+                            try {
+                                var res = await ajax('raw/merch/merch.json')
+                                posts = JSON.parse(res);
+                            } catch (e) {
+                                console.log(e);
+                            }
+                        }
+    
+                        //var ancestors = posts.filter(row=>rout.ed.dir(row.slug).length === 1);
+                        var ancestors = posts.filter(row=>rout.ed.dir(row.slug).length === 1).sort((a,b)=>b.created - a.created);//.filter(o=>o.pricing ? o.pricing : null)
+                        console.log(164, ancestors);
+    
+                        if (ancestors.length > 0) {
+    
+                            var p = 0;
+                            var html = "";
+    
+                            do {
+    
+                                var post = ancestors[p];
+    
+                                0 > 1 ? console.log(70, {
+                                    template
+                                }) : null;
+                                var elem = 0 < 1 ? template.children[p].cloneNode(true) : template.firstElementChild.cloneNode(true);
+                                0 > 1 ? console.log(132, {
+                                    ancestors,
+                                    post,
+                                    elem
+                                }) : null;
+    
+                                if (post && elem) {
+    
+                                    var descendants = posts.filter(function(row) {
+                                        var dir = rout.ed.dir(row.slug);
+                                        return dir.length > 1 && dir[0] === post.slug
+                                    });
+    
+                                    0 < 1 ? console.log(57, {
+                                        post,
+                                        descendants,
+                                        posts
                                     }) : null;
+    
+                                    if (win.self !== win.top && dom.body.getAttribute('buildable')) {
+                                        //console.log(178, 'buildable', p);
+                                        elem.dataset.id = Crypto.uid.create(1);
+                                    }
+    
+                                    var picture = elem.find('picture');
+                                    var image = picture.find('img');
+                                    0 < 1 ? console.log(94, {
+                                        elem,
+                                        image,
+                                        post
+                                    }) : null;
+                                    if (win.self !== win.top && image) {
+                                        var obj = {
+                                            owner: window.parent.owner.login,
+                                            repo: window.webmanifest.short_name,
+                                            resource: post.images[0]
+                                        };
+                                        image.src = await github.raw.blob(obj);
+                                        0 > 1 ? console.log(101, {
+                                            obj,
+                                            src: image.src
+                                        }) : null;
+                                    } else {
+                                        if (!image) {
+                                            var image = win.self.document.createElement('img');
+                                        }
+                                        image.src = post.images[0];
+                                        picture.innerHTML = image.outerHTML;
+                                    }
+                                    //image && post.images ? image.src = post.images[0] : null;
+    
+                                    elem.dataset.display = "flex";
+                                    elem.dataset.href = "/shop/merch/" + post.slug;
+    
+                                    var date = elem.find('[data-value="post.date"], [placeholder="Date"]');
+                                    date && post.date ? date.textContent = post.date : null;
+    
+                                    var title = elem.find('[data-value="post.title"], [placeholder="Title"]');
+                                    title && post.title ? title.textContent = post.title : null;
+    
+                                    var description = elem.find('[data-value="post.description"], [placeholder="Description"]');
+                                    description && post.description ? description.textContent = post.description : null;
+    
+                                    var pricing = elem.find('[data-value="post.pricing"]');
+                                    function th(row) {
+                                        return rout.ed.dir(row.slug)[0] === rout.ed.dir(post.slug)[0]
+                                    };
+                                    var prices = posts.filter(th)
+                                    console.log(75, {prices, title});
+                                    if (prices.length > 1) {
+                                        console.log(250, title, post.slug, {pricing, prices});
+                                        var ListPrice = "299.99";
+                                        var SalePrice = "399.99";
+                                        pricing.textContent = '$' + ListPrice + (SalePrice ? ' - $' + SalePrice : '');
+                                    } else {
+                                        console.log(256, title, post.slug, {pricing, prices});
+                                        pricing.textContent = '$' + ListPrice;
+                                    }
+    
+                                    html += elem.outerHTML;
+    
+                                    //feed.insertAdjacentHTML('beforeend', elem.outerHTML);
+    
                                 } else {
-                                    picture.dataset.src = picture.src = await github.raw.blob({
-                                        owner: user.login,
-                                        resource: '/raw/media/video/' + post.slug + '/image.jpg',
-                                        repo: window.parent.GET[1]
-                                    }, {
-                                        accept: "application/vnd.github.raw"
-                                    });                                            
+    
+                                    if (win.self !== win.top && dom.body.getAttribute('buildable')) {
+                                        //console.log(178, 'buildable', p)
+                                        html += elem.outerHTML;
+                                        //feed.insertAdjacentHTML('beforeend', elem.outerHTML);
+                                    }
+    
                                 }
-                            }
-
-                            html += elem.outerHTML;
-
-                            p++;
-
-                        } while (p < limit);
-
-                        //feed.innerHTML = html;
-
+                                //console.log(p);
+    
+                                p++;
+    
+                            } while (p < limit);
+    
+                            //feed.innerHTML = html;
+    
+                        }
+    
+                        htmls.push(html);
+    
+                        0 > 1 ? console.log(115, {
+                            feed,
+                            media,
+                            posts
+                        }) : null;
                     }
-
-                    console.log(37, {
-                        feed,
-                        media,
-                        posts
-                    });
+    
+                    if (media === "posts") {
+                        //var json = await ajax('raw/posts/posts.json')
+                        var posts = [];
+                        try {
+                            posts = JSON.parse(await ajax('raw/posts/posts.json'));
+                        } catch (e) {
+                            console.log(e);
+                        }
+                        console.log(204, posts.length);
+    
+                        if (posts.length > 0) {
+    
+                            var p = 0;
+                            var html = "";
+    
+                            //posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
+                            console.log(212, posts);
+    
+                            do {
+    
+                                var post = posts[p];
+                                var elem = 0 < 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
+                                console.log(205, elem, feed);
+    
+                                var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
+                                var title = elem.find("[data-name='title']");
+                                var description = elem.find('[data-name="description"]');
+                                var picture = elem.find('[data-name="image"]');
+    
+                                0 < 1 ? console.log(57, {
+                                    title,
+                                    post,
+                                    picture
+                                }) : null;
+    
+                                if (post) {
+                                    feed.dataset.slug && post.slug ? elem.dataset.href = feed.dataset.slug.replace('*', post.slug) : null;
+                                    date && post.date ? (date.textContent = post.date ? date.textContent = mvc.m.date.time(post.date) : date.remove()) : null;
+                                    title && post.title ? title.textContent = post.title : null;
+                                    description && post.description ? description.textContent = post.description : null;
+                                    if (picture && post.image) {
+                                        picture.dataset.src = post.image.startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
+                                        var el = document.createElement("img");
+                                        el.src = post.image;
+                                        picture.innerHTML = el.outerHTML;
+                                    }
+                                }
+    
+                                html += elem.outerHTML;
+    
+                                p++;
+    
+                            } 
+                            while (p < limit);
+    
+                            //feed.innerHTML = html;
+    
+                        }
+    
+                        console.log(37, {
+                            feed,
+                            media,
+                            posts
+                        });
+                    }
+    
+                    if (media === "photo") {
+                        //var json = await ajax('raw/posts/posts.json')
+                        var posts = [];
+                        if (is.iframe(window)) {
+                            var user = await github.user.get();
+                            posts = await github.repos.contents({
+                                owner: user.login,
+                                path: '/raw/media/photo/photo.json',
+                                repo: window.parent.GET[1]
+                            }, {
+                                accept: "application/vnd.github.raw"
+                            });
+                        } else {
+                            try {
+                                posts = JSON.parse(await ajax('/raw/media/photo/photo.json'));
+                            } catch (e) {
+                                console.log(e);
+                            }
+                        }
+                        console.log(204, posts);
+    
+                        if (posts.length > 0) {
+    
+                            var p = 0;
+                            var html = "";
+    
+                            posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
+                            console.log(212, posts);
+    
+                            do {
+    
+                                var post = posts[p];
+                                var elem = 0 > 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
+                                //console.log(205, elem, feed);
+    
+                                var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
+                                var title = elem.find('[data-value="post.title"]') || elem.find('[placeholder="Title"]');
+                                var description = elem.find('[data-value="post.description"]') || elem.find('[data-value="post.description"]');
+                                var picture = elem.find('[data-value="post.image"]') || elem.find('picture img');
+    
+                                0 > 1 ? console.log(57, {
+                                    title,
+                                    post,
+                                    picture
+                                }) : null;
+    
+                                if (post) {
+                                    feed.dataset.slug && post.slug ? elem.dataset.href = feed.dataset.slug.replace('*', post.slug) : null;
+                                    date && post.date ? (date.textContent = post.date ? date.textContent = mvc.m.date.time(post.date) : date.remove()) : null;
+                                    title && post.title ? title.textContent = post.title : null;
+                                    description && post.description ? description.textContent = post.description : null;
+                                    if (picture && post.image) {
+                                        picture.dataset.src = post.image[0].startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
+                                        picture.src = post.image[0].startsWith('blob:') ? await github.raw.blob({
+                                            owner: user.login,
+                                            resource: '/raw/media/photo/' + post.slug + '/image.jpg',
+                                            repo: window.parent.GET[1]
+                                        }, {
+                                            accept: "application/vnd.github.raw"
+                                        }) : post.image[0];
+                                    } else {
+                                        picture.dataset.src = picture.src = await github.raw.blob({
+                                            owner: user.login,
+                                            resource: '/raw/media/photo/' + post.slug + '/image.jpg',
+                                            repo: window.parent.GET[1]
+                                        }, {
+                                            accept: "application/vnd.github.raw"
+                                        });                                            
+                                    }
+                                }
+    
+                                html += elem.outerHTML;
+    
+                                p++;
+    
+                            } while (p < limit);
+    
+                            //feed.innerHTML = html;
+    
+                        }
+    
+                        console.log(37, {
+                            feed,
+                            media,
+                            posts
+                        });
+                    }
+    
+                    if (media === "video") {
+                        //var json = await ajax('raw/posts/posts.json')
+                        var posts = [];
+                        if (is.iframe(window)) {
+                            var user = await github.user.get();
+                            posts = await github.repos.contents({
+                                owner: user.login,
+                                path: '/raw/media/video/video.json',
+                                repo: window.parent.GET[1]
+                            }, {
+                                accept: "application/vnd.github.raw"
+                            });
+                        } else {
+                            try {
+                                posts = JSON.parse(await ajax('/raw/media/video/video.json'));
+                            } catch (e) {
+                                console.log(e);
+                            }
+                        }
+                        console.log(204, posts);
+    
+                        if (posts.length > 0) {
+    
+                            var p = 0;
+                            var html = "";
+    
+                            posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
+                            console.log(212, posts);
+    
+                            do {
+    
+                                var post = posts[p];
+                                var elem = 0 > 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
+                                console.log(205, elem, feed);
+    
+                                var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
+                                var title = elem.find('[data-value="post.title"]') || elem.find('[placeholder="Title"]');
+                                var description = elem.find('[data-value="post.description"]') || elem.find('[data-value="post.description"]');
+                                var picture = elem.find('[data-value="post.image"]') || elem.find('picture img');
+    
+                                0 < 1 ? console.log(57, {
+                                    title,
+                                    post,
+                                    picture
+                                }) : null;
+    
+                                if (post) {
+                                    feed.dataset.slug && post.slug ? elem.dataset.href = feed.dataset.slug.replace('*', post.slug) : null;
+                                    date && post.date ? (date.textContent = post.date ? date.textContent = mvc.m.date.time(post.date) : date.remove()) : null;
+                                    title && post.title ? title.textContent = post.title : null;
+                                    description && post.description ? description.textContent = post.description : null;
+                                    if (picture && post.image) {
+                                        picture.dataset.src = post.image.startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
+                                        picture.src = post.image.startsWith('blob:') ? await github.raw.blob({
+                                            owner: user.login,
+                                            resource: '/raw/media/video/' + post.slug + '/image.jpg',
+                                            repo: window.parent.GET[1]
+                                        }, {
+                                            accept: "application/vnd.github.raw"
+                                        }) : null;
+                                    } else {
+                                        picture.dataset.src = picture.src = await github.raw.blob({
+                                            owner: user.login,
+                                            resource: '/raw/media/video/' + post.slug + '/image.jpg',
+                                            repo: window.parent.GET[1]
+                                        }, {
+                                            accept: "application/vnd.github.raw"
+                                        });                                            
+                                    }
+                                }
+    
+                                html += elem.outerHTML;
+    
+                                p++;
+    
+                            } while (p < limit);
+    
+                            //feed.innerHTML = html;
+    
+                        }
+    
+                        console.log(37, {
+                            feed,
+                            media,
+                            posts
+                        });
+                    }
                 }
             }
-
+            
             console.log(533, html);
             return html;
         }

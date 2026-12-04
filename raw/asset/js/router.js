@@ -339,7 +339,8 @@ window.rout.ed.vars = async function(tabs) {
         var dir = tabs[d];
         if (dir && dir.length > 0) {
             if (dir.charAt(0) === "*") {
-                dir = GOT[d];
+                console.log(342, {d, dir});
+                //dir = GOT[d];
             }
             if (dir.charAt(0) === ":") {
                 dir = dir.substring(1);
