@@ -43,7 +43,6 @@ window.mvc.m ? null : (window.mvc.m = model = {
                 media,
                 win
             }) : null;
-
             if(id) {
                 var pre = id.split(":")[0];
                 var pst = id.split(":")[1];
@@ -578,33 +577,16 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
 
         window.GET = window.GET ? GET : rout.ed.dir(dom.body.dataset.path);
 
-        window.manifest = {};
-        if (is.iframe(window)) {
-            try {
-                window.webmanifest = await github.repos.contents({
-                    owner: window.parent.GET[1],
-                    path: "/site.webmanifest",
-                    repo: window.parent.GET[2]
-                }, {
-                    accept: "application/vnd.github.raw"
-                });
-                console.log('webmanifest', 'iframe: ' + is.iframe, webmanifest, {
-                    owner: window.parent.GET[1],
-                    path: "/site.webmanifest",
-                    repo: window.parent.GET[2]
-                });
-            } catch(e) {
-            }
-        } else {
-            var json = await ajax('/site.webmanifest');
-            if (json) {
-                window.webmanifest = JSON.parse(json);
-                //console.log(webmanifest);
-                var name = dom.body.find('[data-value="webmanifest.name"]');
-                name ? name.textContent = webmanifest.name : null;
-                //var repo = webmanifest.short_name;
-            }
+        window.manifest = {};        
+        var json = await ajax('/site.webmanifest');
+        if (json) {
+            window.webmanifest = JSON.parse(json);
+            //console.log(webmanifest);
+            var name = dom.body.find('[data-value="webmanifest.name"]');
+            name ? name.textContent = webmanifest.name : null;
+            //var repo = webmanifest.short_name;
         }
+        
 
         $(dom.body.all('body > aside')).remove();
 
@@ -634,7 +616,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
             $(vp.all('[data-value="page.name"]')).html(vp.dataset.title);
 
             //MEDIA FEED
-            var feeds = vp.all('[media]');
+            var feeds = vp.hasAttribute("media") ? [vp] : vp.all('[media]');
             0 < 1 ? console.log(307, {
                 vp,
                 feeds
@@ -645,7 +627,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                     do {
                         var feed = feeds[i];
                         //feed.innerHTML = "";
-                        var html = await model.feed.media(feed, feed.getAttribute('media'));
+                        var html = await model.feed.media(feed);
                         0 < 2 ? console.log(91, {
                             html
                         }) : null;
