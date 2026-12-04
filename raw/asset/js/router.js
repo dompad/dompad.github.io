@@ -555,54 +555,101 @@ async function viewPage(vp) {
                         if(shadow.lastElementChild.find('[media]')) {
                             var media = shadow.lastElementChild.find("[media]");
                             var type = media.getAttribute("media");
-                            var asset = type;
-                            asset = ["audio", "photo", "video"].includes(asset) ? "media/" + type : type;
-                            var children = media.children;
-                            try {
-                                var json = await github.raw.git("/" + window.parent.GET[1] + "/" + window.parent.GET[2] + "/main/raw/" + asset + "/" + type + ".json" );
-                            } catch(e) {
-                                
-                            }
-                            if(children.length > 0) {
-                                var c = 0;
-                                do {
-                                    var child = children[c];
-                                    var j = json[c];
-                                    var image = child.find("[data-name='image']");
-                                    var category = child.find("[data-name='category']");
-                                    var title = child.find("[data-name='title']");
-                                    var date = child.find("[data-name='date']"); 
-                                    if(j) {
-                                        console.log(556, {c, child, j}, {category, title, date});
-                                        if(j.image && image) {
-                                            try {
-                                                var img = await github.raw.blob({
-                                                    owner: window.parent.GET[1],
-                                                    repo: window.parent.GET[2],
-                                                    resource: j.image
-                                                });
-                                                var el = document.createElement("img");
-                                                el.src = img;
-                                                image.innerHTML = el.outerHTML;
-                                            } catch(e) {
-                                                
-                                            }
-                                            function getExt(url) {
-                                                const urlObj = new URL(url, 'https://example.com');
-                                                return urlObj.pathname.split('.').pop();
-                                            }
+                            var id = media.dataset.id;
+                            if(id) {
+                                var pre = id.split(":")[0];
+                                var pst = id.split(":")[1];
+                                if(pre === "slug") {
+                                    var get = rout.ed.dir(route.path);
+                                    var slug = get[pst];
+                                    try {
+                                        var htm = await github.raw.git("/" + window.parent.GET[1] + "/" + window.parent.GET[2] + '/main/raw/posts/' + slug + '/index.html');
+                                        var doc2 = new DOMParser().parseFromString(htm, "text/html");
+                                        
+                                        var body2 = doc2.body;                        
+                                        var title = doc2.head.find("title") ? doc2.head.find("title").textContent : null;
+                                        var description = doc2.head.find('[name="description"]') ? doc2.head.find('[name="description"]').content : null;
+                                        var picture = doc2.head.find('[name="image"]') ? doc2.head.find('[name="image"]').content : null;
+                                        console.log(573, {title, description, picture});
+                                        
+                                        var feed = media;
+                                        title && feed.find("[data-name='title']") ? feed.find("[data-name='title']").textContent = title : null;
+                                        description && feed.find("[data-name='description']") ? feed.find("[data-name='description']").textContent = description : null;
+                                        body2 && feed.find("[data-name='body']") ? feed.find("[data-name='body']").innerHTML = body2.innerHTML : null;
+                                        if(picture && feed.find("[data-name='image']")) {
+                                            var img = await github.raw.blob({
+                                                owner: window.parent.GET[1],
+                                                repo: window.parent.GET[2],
+                                                resource: picture
+                                            });
+                                            var el = document.createElement("img");
+                                            el.src = img;
+                                            feed.find("[data-name='image']").innerHTML = el.outerHTML;
                                         }
-                                        j.category && category ? category.textContent = j.category : null;
-                                        j.title && title ? title.textContent = j.title : null;
-                                        j.date && date ? date.textContent = j.date : date.textContent = "";
-                                    } else {
-                                        image.innerHTML = "";
-                                        category.textContent = "";
-                                        title.textContent = "";
-                                        date.textContent = "";
+                                        
+                                        console.log(59, {doc2, body2, title, description, picture});
+                                        var html = feed.outerHTML;
+                                    } catch (e) {
+                                        console.log(e);
                                     }
-                                    c++;
-                                } while(c < children.length);
+                                }                               
+                            } else {
+                                var asset = type;
+                                asset = ["audio", "photo", "video"].includes(asset) ? "media/" + type : type;
+                                var children = media.children;
+                                try {
+                                    var json = await github.raw.git("/" + window.parent.GET[1] + "/" + window.parent.GET[2] + "/main/raw/" + asset + "/" + type + ".json" );
+                                } catch(e) {
+                                    
+                                }
+                                if(type === "posts") {
+                                    try {
+                                        var htm = await github.raw.git("/" + window.parent.GET[1] + "/" + window.parent.GET[2] + "/main/raw/" + asset + "/index.html" );
+                                    } catch(e) {
+                                        
+                                    }
+                                }
+                                if(children.length > 0) {
+                                    var c = 0;
+                                    do {
+                                        var child = children[c];
+                                        var j = json[c];
+                                        var image = child.find("[data-name='image']");
+                                        var category = child.find("[data-name='category']");
+                                        var title = child.find("[data-name='title']");
+                                        var date = child.find("[data-name='date']"); 
+                                        if(j) {
+                                            console.log(556, {c, child, j}, {category, title, date});
+                                            if(j.image && image) {
+                                                try {
+                                                    var img = await github.raw.blob({
+                                                        owner: window.parent.GET[1],
+                                                        repo: window.parent.GET[2],
+                                                        resource: j.image
+                                                    });
+                                                    var el = document.createElement("img");
+                                                    el.src = img;
+                                                    image.innerHTML = el.outerHTML;
+                                                } catch(e) {
+                                                    
+                                                }
+                                                function getExt(url) {
+                                                    const urlObj = new URL(url, 'https://example.com');
+                                                    return urlObj.pathname.split('.').pop();
+                                                }
+                                            }
+                                            j.category && category ? category.textContent = j.category : null;
+                                            j.title && title ? title.textContent = j.title : null;
+                                            j.date && date ? date.textContent = j.date : null;
+                                        } else {
+                                            image.innerHTML = "";
+                                            category.textContent = "";
+                                            title.textContent = "";
+                                            date.textContent = "";
+                                        }
+                                        c++;
+                                    } while(c < children.length);
+                                }
                             }
                             console.log(539, {media, type});
                         }
