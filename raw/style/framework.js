@@ -145,6 +145,7 @@ framework.builder.push = async function() {
     }
 
     //PUSH
+    var cssdir = rout.ed.dir(iframe.contentWindow.route.page);
     var title = dom.body.find('[placeholder="Page Name"]').textContent;
     var params = {
         message: 'Update "' + title + '" Page UI',
@@ -159,7 +160,7 @@ framework.builder.push = async function() {
         path: 'raw/pages/' + (dir.length > 0 ? dir.join('/') + '/' : '') + 'page.html'
     }, {
         content: stylesheetPage,
-        path: 'raw/style/' + (dir.length > 0 ? dir.join('/') + '/' : '') + 'page.css'
+        path: 'raw/style/' + (cssdir.length > 0 ? cssdir.join('/').replace("*", "_") + '/' : '') + 'page.css'
     }, {
         content: stylesheetShell,
         path: 'style.css'
