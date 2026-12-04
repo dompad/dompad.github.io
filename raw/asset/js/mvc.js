@@ -54,13 +54,18 @@ window.mvc.m ? null : (window.mvc.m = model = {
                         var doc = new DOMParser().parseFromString(htm, "text/html");
                         
                         var body = doc.body;                        
-                        var title = doc.head.find("title").textContent;
-                        var description = doc.head.find('[name="description"]');                        
-                        var picture = feed.find('[name="image"]');
+                        var title = doc.head.find("title") ? doc.head.find("title").textContent : null;
+                        var description = doc.head.find('[name="description"]') ? doc.head.find('[name="description"]').content : null;
+                        var picture = doc.head.find('[name="image"]') ? doc.head.find('[name="image"]').content : null;
                         
                         title && feed.find("[data-name='title']") ? feed.find("[data-name='title']").textContent = title : null;
                         description && feed.find("[data-name='description']") ? feed.find("[data-name='description']").textContent = description : null;
                         body && feed.find("[data-name='body']") ? feed.find("[data-name='body']").innerHTML = body.innerHTML : null;
+                        if(picture && feed.find("[data-name='image']")) {
+                            var el = document.createElement("img");
+                            el.src = picture;
+                            feed.find("[data-name='image']").innerHTML = el.outerHTML;
+                        }
                         
                         console.log(59, {doc, body, title, description, picture});
                         var html = feed.outerHTML;
