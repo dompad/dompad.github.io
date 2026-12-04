@@ -557,7 +557,7 @@ async function viewPage(vp) {
 
             const build = document.createElement("link");
             build.setAttribute("rel", "stylesheet");
-            build.setAttribute("href", "/raw/style" + (rout.es() === "/" ? "/" : rout.es() + "/") + "page.css");
+            build.setAttribute("href", "/raw/style" + (rout.es() === "/" ? "/" : rout.es().replace("*", "_") + "/") + "page.css");
 
             vp.shadowRoot.prepend(build);
             vp.shadowRoot.prepend(cssgg);
