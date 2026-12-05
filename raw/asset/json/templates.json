@@ -1,8 +1,11 @@
 [
     {
-        "description": "",
+        "description": "Discover a curated collection of products designed to inspire and elevate your everyday life. Browse our latest arrivals, explore unique finds, and enjoy a seamless shopping experience. Visit our blog for helpful tips, creative ideas, product highlights, and inspiration to help you make the most of every purchase.",
         "full_name": "dompad/arveddo",
-        "media": [],
+        "media": [
+            "merch",
+            "posts"
+        ],
         "name": "arveddo",
         "owner": {
             "login": "dompad"
@@ -11,7 +14,10 @@
     {
         "description": "",
         "full_name": "dompad/basmuth",
-        "media": [],
+        "media": [
+            "audio",
+            "photo"
+        ],
         "name": "basmuth",
         "owner": {
             "login": "dompad"
