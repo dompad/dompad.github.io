@@ -20,7 +20,11 @@
     {
         "description": "",
         "full_name": "dompad/carmino",
-        "media": [],
+        "media": [
+            "audio",
+            "photo",
+            "video"
+        ],
         "name": "carmino",
         "owner": {
             "login": "dompad"
@@ -29,7 +33,9 @@
     {
         "description": "",
         "full_name": "dompad/demna",
-        "media": [],
+        "media": [
+            "video"
+        ],
         "name": "demna",
         "owner": {
             "login": "dompad"
@@ -61,7 +67,9 @@
     {
         "description": "",
         "full_name": "dompad/gavion",
-        "media": [],
+        "media": [
+            "audio"
+        ],
         "name": "gavion",
         "owner": {
             "login": "dompad"
@@ -70,14 +78,17 @@
     {
         "description": "",
         "full_name": "dompad/hepheux",
-        "media": [],
+        "media": [
+            "posts",
+            "video"
+        ],
         "name": "hepheux",
         "owner": {
             "login": "dompad"
         }
     },
     {
-        "description": "",
+        "description": "Capturing life's moments through the art of photography. Explore a curated portfolio of stunning images, creative portraits, breathtaking landscapes, and unforgettable moments. Discover the beauty in every detail through a collection of photographs that tell stories, inspire creativity, and preserve memories.",
         "full_name": "dompad/lumise",
         "media": [
             "photo"
