@@ -2459,10 +2459,13 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             var vp = dom.body.find('[data-page="' + route.page + '"]');
                             vp.find("[data-name='name']").textContent = row.name;
                             vp.find("[data-name='description']").textContent = row.description;
+                            var el = document.createElement("img");
+                            el.src = "/raw/asset/png/template/template." + row.name + ".png";
+                            vp.find("[data-name='image']").innerHTML = el.outerHTML;
                         }
                     
                         ajax("/raw/asset/json/templates.json").then(json=>{
-                            var rows = JSON.parse(json);
+                            var rows = JSON.parse(json).filter(e => e.name !== name);
                             var data = pickRandomRows(rows, 3);
                             console.log(319, {
                                 rows,
@@ -2480,6 +2483,9 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                     template.find('text').textContent = name;
                                     template.all('ico')[1].dataset.href = "/" + root + "/" + name.toLowerCase() + "/preview";
                                     template.find('picture').dataset.href = "/" + root + "/" + name.toLowerCase() + "/preview/";
+                                    var el = document.createElement("img");
+                                    el.src = "/raw/asset/png/template/template." + name.toLowerCase() + ".png";
+                                    template.find('picture').innerHTML = el.outerHTML;
                                     feed.insertAdjacentHTML('beforeend', template.outerHTML);
                                     x++;
                                 } while (x < data.length);
@@ -2512,6 +2518,9 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 template.find('text').textContent = name;
                                 template.all('ico')[1].dataset.href = "/" + root + "/" + name.toLowerCase() + "/preview";
                                 template.find('picture').dataset.href = "/" + root + "/" + name.toLowerCase() + "/preview/";
+                                var el = document.createElement("img");
+                                el.src = "/raw/asset/png/template/template." + name.toLowerCase() + ".png";
+                                template.find('picture').innerHTML = el.outerHTML;
                                 feed.insertAdjacentHTML('beforeend', template.outerHTML);
                                 x++;
                             } while (x < data.length);
