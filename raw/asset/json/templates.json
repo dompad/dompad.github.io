@@ -1,71 +1,74 @@
 [
     {
+        "description": "",
         "full_name": "dompad/arveddo",
         "media": [],
-        "name": "Arveddo",
+        "name": "arveddo",
         "owner": {
             "login": "dompad"
         }
     },
     {
+        "description": "",
         "full_name": "dompad/basmuth",
         "media": [],
-        "name": "Basmuth",
+        "name": "basmuth",
         "owner": {
             "login": "dompad"
         }
     },
     {
+        "description": "",
         "full_name": "dompad/carmino",
         "media": [],
-        "name": "Carmino",
+        "name": "carmino",
         "owner": {
             "login": "dompad"
         }
     },
     {
+        "description": "",
         "full_name": "dompad/demna",
         "media": [],
-        "name": "Demna",
+        "name": "demna",
         "owner": {
             "login": "dompad"
         }
     },
     {
+        "description": "",
         "full_name": "dompad/emmah",
         "media": [
             "merch"
         ],
-        "name": "Emmah",
+        "name": "emmah",
         "owner": {
             "login": "dompad"
         }
     },
     {
-        "full_name": "dompad/emerge",
-        "media": [],
-        "name": "Emerge",
-        "owner": {
-            "login": "dompad"
-        }
-    },
-    {
-        "full_name": "dompad/eschione",
-        "media": [],
-        "name": "Eschione",
-        "owner": {
-            "login": "dompad"
-        }
-    },
-    {
+        "description": "",
         "full_name": "dompad/fisquette",
-        "media": [],
+        "media": [
+            "audio",
+            "merch"
+        ],
         "name": "fisquette",
         "owner": {
             "login": "dompad"
         }
     },
     {
+        "description": "",
+        "full_name": "dompad/gavion",
+        "media": [],
+        "name": "gavion",
+        "owner": {
+            "login": "dompad"
+        }
+    },
+    {
+        "description": "",
         "full_name": "dompad/hepheux",
         "media": [],
         "name": "hepheux",
@@ -74,42 +77,47 @@
         }
     },
     {
+        "description": "",
         "full_name": "dompad/lumise",
         "media": [
             "photo"
         ],
-        "name": "Lumise",
+        "name": "lumise",
         "owner": {
             "login": "dompad"
         }
     },
     {
+        "description": "",
         "full_name": "dompad/marth",
         "media": [
             "merch",
             "photo"
         ],
-        "name": "Marth",
+        "name": "marth",
         "owner": {
             "login": "dompad"
         }
     },
     {
+        "description": "A visual journey through life's most beautiful moments. Explore stunning photography capturing breathtaking landscapes, vibrant city streets, travel adventures, and everyday details. Discover new perspectives and experience the world through the art of visual storytelling.",
         "full_name": "dompad/spryce",
         "media": [
+            "photo",
             "posts"
         ],
-        "name": "Spryce",
+        "name": "spryce",
         "owner": {
             "login": "dompad"
         }
     },
     {
+        "description": "",
         "full_name": "dompad/vecci",
         "media": [
             "posts"
         ],
-        "name": "Vecci",
+        "name": "vecci",
         "owner": {
             "login": "dompad"
         }

@@ -2447,6 +2447,49 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             });
                         }
 
+                    } else {
+
+                        var json = await ajax("/raw/asset/json/templates.json");
+                        var data = JSON.parse(json);
+                        var name = get[1];
+                        var fltr = data.filter(e => e.name === name);
+                        if(fltr) {
+                            var row = fltr[0];
+                            console.log(2454, { data, name, row });                            
+                            var vp = dom.body.find('[data-page="' + route.page + '"]');
+                            vp.find("[data-name='name']").textContent = row.name;
+                            vp.find("[data-name='description']").textContent = row.description;
+                        }
+                    
+                        ajax("/raw/asset/json/templates.json").then(json=>{
+                            var rows = JSON.parse(json);
+                            var data = pickRandomRows(rows, 3);
+                            console.log(319, {
+                                rows,
+                                data
+                            });
+                            const feed = byId('feed-related-designs');
+                            if (data.length > 0) {
+                                feed.innerHTML = "";
+                                const template = byId('template-related-designs').content.firstElementChild.cloneNode(true);
+                                var x = 0;
+                                do {
+                                    const row = data[x];
+                                    const name = row.name;
+                                    template.all('ico')[0].dataset.href = "/" + root + "/" + name.toLowerCase();
+                                    template.find('text').textContent = name;
+                                    template.all('ico')[1].dataset.href = "/" + root + "/" + name.toLowerCase() + "/preview";
+                                    template.find('picture').dataset.href = "/" + root + "/" + name.toLowerCase() + "/preview/";
+                                    feed.insertAdjacentHTML('beforeend', template.outerHTML);
+                                    x++;
+                                } while (x < data.length);
+                            }
+                            function pickRandomRows(array, n) {
+                                const shuffled = [...array].sort(() => 0.5 - Math.random());
+                                return shuffled.slice(0, n);
+                            }
+                        });
+                        
                     }
 
                 } 
@@ -2465,9 +2508,9 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             do {
                                 const row = data[x];
                                 const name = row.name;
-                                template.find('ico').dataset.href = "/" + root + "/" + name + "/editor/";
-                                //mtemplate.find('text').dataset.href = "/templates/" + name + "/";
+                                template.all('ico')[0].dataset.href = "/" + root + "/" + name.toLowerCase();
                                 template.find('text').textContent = name;
+                                template.all('ico')[1].dataset.href = "/" + root + "/" + name.toLowerCase() + "/preview";
                                 template.find('picture').dataset.href = "/" + root + "/" + name.toLowerCase() + "/preview/";
                                 feed.insertAdjacentHTML('beforeend', template.outerHTML);
                                 x++;

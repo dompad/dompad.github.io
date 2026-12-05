@@ -1202,7 +1202,7 @@
             flex-direction: column;
         }
 
-        .-dw960px-flex-direction-row {
+        .-dw960px-flex-direction-row, [css-dw960px-flex-direction="row"] {
             flex-direction: row;
         }
     }
@@ -1248,7 +1248,7 @@
     }
 
     @media (max-width: 480px) {
-        .-dw480px-flex-direction-column, .-mobile-flex-direction-column {
+        .-dw480px-flex-direction-column, .-mobile-flex-direction-column, [css-dw480px-flex-direction="column"] {
             flex-direction: column;
         }
 
@@ -1371,7 +1371,7 @@
         font-size: 22px;
     }
 
-    .font-size-24px, font[size="24px"] {
+    .font-size-24px, font[size="24px"], [css-font-size="24px"] {
         font-size: 24px;
     }
 
@@ -1379,7 +1379,7 @@
         font-size: 30px;
     }
 
-    .font-size-32px, font[size="32px"] {
+    .font-size-32px, font[size="32px"], [css-font-size="32px"] {
         font-size: 32px;
     }
 

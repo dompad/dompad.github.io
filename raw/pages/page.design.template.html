@@ -1,61 +1,5 @@
 <blocks class="flex-grow-1">
-    <header class="line-height-50px padding-y-10px position-fixed top-0 width-100pct z-index-5">
-        <row class="align-items-center justify-content-space-between">
-            <card>
-                <section>
-                    <box data-href="/">
-                        <row>
-                            <ico>
-                                <n class="gg-home"></n>
-                            </ico>
-                        </row>
-                    </box>
-                </section>
-            </card>
-            <card>
-                <row>
-                    <box data-href="/dashboard/">
-                        <row>
-                            <ico data-width="20px">
-                                <n class="gg-chart"></n>
-                            </ico>
-                            <text class="-vga-display-none font-weight-bolder margin-left-10px">Dashboard</text>
-                        </row>
-                    </box>
-                    <box class="margin-x-20px" data-href="/directory/">
-                        <row>
-                            <ico data-width="20px">
-                                <n class="gg-globe-alt"></n>
-                            </ico>
-                            <text class="-vga-display-none font-weight-bolder margin-left-10px">Directory</text>
-                        </row>
-                    </box>
-                    <box data-href="/templates/">
-                        <row>
-                            <ico data-width="20px">
-                                <n class="gg-template"></n>
-                            </ico>
-                            <text class="-vga-display-none font-weight-bolder margin-left-10px">Templates</text>
-                        </row>
-                    </box>
-                </row>
-            </card>
-            <card>
-                <section>
-                    <box>
-                        <row>
-                            <ico class="-noauth">
-                                <n class="gg-user"></n>
-                            </ico>
-                            <ico class="-isauth">
-                                <n class="gg-log-off"></n>
-                            </ico>
-                        </row>
-                    </box>
-                </section>
-            </card>
-        </row>
-    </header>
+    <header class="line-height-50px position-fixed top-0 width-100pct z-index-5" data-fetch="raw/asset/html/template/template.header.html"></header>
     <block>
         <picture class="background-color-ddd"></picture>
         <section>
@@ -63,160 +7,76 @@
                 <column>
                     <box>
                         <section>
-                            <text class="font-size-48px">Templates</text>
-                        </section>
-                    </box>
-                    <box>
-                        <section>
-                            <text class="font-size-18px">Explore templates built for any use case.</text>
+                            <text class="font-size-48px text-transform-capitalize" data-name="name" placeholder="Template"></text>
                         </section>
                     </box>
                 </column>
             </card>
         </section>
     </block>
-    <block class="align-baseline flex-direction-row margin-x-4vw padding-y-20px width-100pc--8vw tablet-margin-0 tablet-width-100pct">
-        <row class="width-100pct">
-            <card class="-tablet-position-fixed -tablet-top-0 -tablet-transform-translateY-100pct background-color-bbb margin-right-10px" data-tablet-height="100%" data-tablet-width="100%" data-width="240px">
-                <section class="grid-gap-20px" data-columns="1">
-                    <box class="padding-x-10px">
-                        <header class="align-items-center display-flex flex-direction-row justify-content-space-between">
-                            <text class="font-size-24px">Platform</text>
-                            <ico data-width="20px">
-                                <n class="gg-chevron-down"></n>
-                            </ico>
-                        </header>
-                        <column>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Audio Distribution</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Content Manager</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">E-commerce Store</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Micro Blog</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">On-Demand Video</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Photo Sharing</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Social Network</text>
-                            </row>
-                        </column>
-                    </box>
-                    <box class="padding-x-10px">
-                        <header class="align-items-center display-flex flex-direction-row justify-content-space-between">
-                            <text class="font-size-24px">Features</text>
-                            <ico data-width="20px">
-                                <n class="gg-chevron-down"></n>
-                            </ico>
-                        </header>
-                        <section class="display-none">
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Merch</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Photo</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Video</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Audio</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Blogs</text>
-                            </row>
-                        </section>
-                    </box>
-                    <box class="padding-x-10px">
-                        <header class="align-items-center display-flex flex-direction-row justify-content-space-between">
-                            <text class="font-size-24px">Industry</text>
-                            <ico data-width="20px">
-                                <n class="gg-chevron-down"></n>
-                            </ico>
-                        </header>
-                        <section class="display-none">
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Blogging</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Entrepreneur</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Photography</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Director</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Influencer</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Musician</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Podcaster</text>
-                            </row>
-                        </section>
-                    </box>
-                    <box class="padding-x-10px">
-                        <header class="align-items-center display-flex flex-direction-row justify-content-space-between">
-                            <text class="font-size-24px">Navigation</text>
-                            <ico data-width="20px">
-                                <n class="gg-chevron-down"></n>
-                            </ico>
-                        </header>
-                        <section class="display-none">
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Sidebar</text>
-                            </row>
-                            <row class="align-items-center">
-                                <input class="margin-0" data-height="20px" data-width="20px" type="checkbox">
-                                <text class="line-height-50px padding-x-10px">Horizontal</text>
-                            </row>
+    <block class="margin-x-4vw padding-y-20px width-100pc--8vw">
+        <flex class="flex-direction-row" css-gap="20px" css-dw960px-flex-direction="column">
+            <card class="flex-grow-1">
+                <section>
+                    <box class="background-color-f5 border-radius-10px box-shadow-0-1px-6px-0 width-100pct">
+                        <section>
+                            <picture class="background-color-fff border-radius-5px margin-10px padding-top-56pt25pct"></picture>
                         </section>
                     </box>
                 </section>
             </card>
-            <card class="flex-grow-1">
-                <section class="grid-gap-20px" data-columns="3" data-dw960px-columns="2" data-dw640px-columns="1" data-mobile-columns="1" id="feed-templates"></section>
-                <template id="template-template">
+            <card css-dw960px-width="100%" css-width="240px">
+                <column css-gap="20px">
+                    <box class="padding-x-10px">
+                        <header class="align-items-center display-flex flex-direction-row justify-content-space-between">
+                            <text class="font-size-24px">About</text>
+                            <ico data-width="20px">
+                                <n class="gg-info"></n>
+                            </ico>
+                        </header>
+                        <column>
+                            <text data-name="description" placeholder="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sit amet arcu hendrerit, sollicitudin risus id, lobortis justo. Duis ac libero ullamcorper urna ullamcorper maximus. Vestibulum quis egestas odio. Sed auctor, tortor sit amet tincidunt convallis, odio metus vestibulum diam, eu consequat dolor arcu non turpis."></text>
+                        </column>
+                    </box>
+                    <box css-align-items="center" css-dw960px-flex-direction="row" css-dw480px-flex-direction="column" css-font-weight="bolder" css-line-height="50px" css-text-transform="uppercase" data-href="/design/:get/preview">
+                        <row>
+                            <ico>
+                                <n class="gg-eye"></n>
+                            </ico>
+                            <text class="padding-right-20px">Open Preview</text>
+                        </row>
+                        <row css-background-color="#000000" css-color="#ffffff">
+                            <ico>
+                                <n class="gg-check"></n>
+                            </ico>
+                            <text class="padding-right-20px">Use This Design</text>
+                        </row>
+                    </box>
+                </column>
+            </card>
+        </flex>
+    </block>
+    <block class="margin-x-4vw padding-y-20px width-100pc--8vw">
+        <section class="align-items-center justify-content-center" css-display="flex">
+            <card class="width-100pct">
+                <header>
+                    <box>
+                        <section>
+                            <text css-font-size="24px" css-line-height="50px">Related Designs</text>
+                        </section>
+                    </box>
+                </header>
+                <section class="grid-gap-20px" css-columns="3" css-dw640px-columns="1" id="feed-related-designs"></section>
+                <template id="template-related-designs">
                     <box class="background-color-f5 border-radius-10px box-shadow-0-1px-6px-0">
                         <header class="align-items-center display-flex flex-direction-row justify-content-space-between">
                             <ico>
-                                <n class="gg-code-slash"></n>
+                                <n class="gg-info"></n>
                             </ico>
                             <text class="font-weight-bolder line-height-50px padding-x-10px text-transform-capitalize"></text>
-                            <label class="align-items-center display-flex height-50px justify-content-center width-50px" data-tap="mvc.c.templates.install(event.target)">
-                                <n class="gg-check-r"></n>
-                            </label>
+                            <ico>
+                                <n class="gg-eye"></n>
+                            </ico>
                         </header>
                         <section>
                             <picture class="background-color-fff border-radius-5px margin-bottom-10px margin-x-10px padding-top-56pt25pct"></picture>
@@ -224,6 +84,6 @@
                     </box>
                 </template>
             </card>
-        </row>
+        </section>
     </block>
 </blocks>
