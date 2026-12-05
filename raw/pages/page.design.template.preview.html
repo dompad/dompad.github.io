@@ -1,9 +1,9 @@
-<blocks class="align-items-center justify-content-center width-100vw">
-    <header class="line-height-50px padding-y-10px position-fixed top-0 width-100pct z-index-5">
+<blocks class="width-100vw">
+    <header class="line-height-50px padding-y-10px width-100pct z-index-5">
         <row class="align-items-center justify-content-space-between">
             <card>
                 <section>
-                    <box data-href="/design/">
+                    <box data-href="/design">
                         <row>
                             <ico>
                                 <n class="gg-chevron-left"></n>
@@ -14,7 +14,7 @@
             </card>
             <card>
                 <row>
-                    <box data-href="/dashboard/">
+                    <box class="margin-x-20px" data-tap="controller.design.screen('desktop')">
                         <row>
                             <ico css-width="20px">
                                 <n class="gg-laptop"></n>
@@ -22,7 +22,7 @@
                             <text class="-vga-display-none font-weight-bolder margin-left-10px">Desktop</text>
                         </row>
                     </box>
-                    <box class="margin-x-20px" data-href="/directory/">
+                    <box class="margin-x-20px" data-tap="controller.design.screen('tablet')">
                         <row>
                             <ico css-width="20px">
                                 <n class="gg-home-screen"></n>
@@ -30,7 +30,7 @@
                             <text class="-vga-display-none font-weight-bolder margin-left-10px">Tablet</text>
                         </row>
                     </box>
-                    <box data-href="/design/">
+                    <box class="margin-x-20px" data-tap="controller.design.screen('mobile')">
                         <row>
                             <ico css-width="20px">
                                 <n class="gg-smartphone"></n>
@@ -42,10 +42,10 @@
             </card>
             <card>
                 <section>
-                    <box>
+                    <box data-href="/design/:get">
                         <row>
                             <ico>
-                                <n class="gg-check"></n>
+                                <n class="gg-info"></n>
                             </ico>
                         </row>
                     </box>
@@ -53,7 +53,35 @@
             </card>
         </row>
     </header>
-    <block class="position-relative" css-dw333px-transform="scale(0.21)" css-dw375px-transform="scale(0.23)" css-dw425px-transform="scale(0.25)" css-dw480px-transform="scale(0.28)" css-dw572px-transform="scale(calc(1/3))" css-dw768px-transform="scale(0.4)" css-dw960px-transform="scale(0.5)" css-dw1280px-transform="scale(0.67)" css-height="768px" data-transform="scale(0.75)" css-width="1366px">
-        <iframe class="border-radius-20px box-shadow-0-1px-6px-0 position-absolute height-100pct width-100pct"></iframe>
+    <block class="padding-20px">
+        <section class="align-items-center display-flex justify-content-center">
+            <card class="margin-auto position-relative" css-height="calc(100vh - 200px)" css-aspect-ratio="1366 / 768">
+                <iframe class="box-shadow-0-1px-6px-0 left-50pct position-absolute top-50pct transform-origin-center-center" id="iframe-design-template-preview"></iframe>
+            </card>
+        </section>
+    </block>
+    <block class="padding-20px">
+        <section class="align-items-center justify-content-center" css-display="flex">
+            <card css-font-weight="bolder" css-line-height="50px" css-text-transform="uppercase">
+                <section css-display="flex" css-flex-direction="row" css-gap="20px">
+                    <box>
+                        <row>
+                            <ico>
+                                <n class="gg-eye"></n>
+                            </ico>
+                            <text class="padding-right-20px" css-dw480px-display="none">View Demo Site</text>
+                        </row>
+                    </box>
+                    <box css-background-color="#000000" css-color="#ffffff">
+                        <row>
+                            <ico>
+                                <n class="gg-check"></n>
+                            </ico>
+                            <text class="padding-right-20px" css-dw480px-display="none">Use This Design</text>
+                        </row>
+                    </box>
+                </section>
+            </card>
+        </section>
     </block>
 </blocks>

@@ -1944,6 +1944,31 @@ window.mvc.c ? null : (window.mvc.c = controller = {
 
                 }
             }
+        },
+
+        screen: (device) => {
+            var iframe = byId("iframe-design-template-preview");
+            var card = iframe.parentElement;
+            if(device === "desktop") {
+                card.setAttribute("css-aspect-ratio", "1366 / 768");
+            }
+            else if(device === "tablet") {
+                card.setAttribute("css-aspect-ratio", "768 / 1024");
+            }
+            else if(device === "mobile") {
+                card.setAttribute("css-aspect-ratio", "375 / 812");
+            }                              
+            var aspect = card.getAttribute('css-aspect-ratio');
+            var width = aspect.split("/")[0].replaceAll(" ", "");
+            var height = aspect.split("/")[1].replaceAll(" ", "");
+            var availableWidth = card.clientWidth;
+            var availableHeight = card.clientHeight;
+            var scaleX = availableWidth / width;
+            var scaleY = availableHeight / height;                
+            var scale = Math.min(scaleX, scaleY);
+            iframe.style.height = height + "px";
+            iframe.style.width = width + "px";
+            iframe.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
         }
 
     },

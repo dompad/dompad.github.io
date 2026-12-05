@@ -756,7 +756,7 @@
         color: #fbfbfb;
     }
 
-    .color-fff, .color-fff :not([fill]), [css-color="#fff"], [css-color="#fff"] :not([fill]), [css-color="#fff"] :not([fill=""]) {
+    .color-fff, .color-fff :not([fill]), [css-color="#ffffff"], [css-color="#fff"], [css-color="#fff"] :not([fill]), [css-color="#fff"] :not([fill=""]) {
         color: #fff;
         fill: #fff;
     }
@@ -1075,6 +1075,10 @@
 @media screen {
     .left-0, [css-left="0"] {
         left: 0;
+    }
+
+    .left-50pct {
+        left: 50%;
     }
 
     .left-5px, [css-left="5px"] {
@@ -1416,7 +1420,7 @@
 
 /*FONT WEIGHT*/
 @media screen {
-    .font-weight-bolder {
+    .font-weight-bolder, [css-font-weight="bolder"] {
         font-weight: bolder;
     }
 }
@@ -1431,7 +1435,7 @@
         gap: 10px;
     }
 
-    .gap-20px {
+    .gap-20px, [css-gap="20px"] {
         gap: 20px;
     }
 
@@ -1703,6 +1707,10 @@
         height: calc(100% - 20px);
     }
 
+    [css-height="calc(100vh - 200px)"] {
+        height: calc(100vh - 200px);
+    }
+
     @media (max-width: 1320px) {
         .-dw1320px-height-0 {
             height: 0;
@@ -1795,7 +1803,7 @@
         line-height: 36px;
     }
 
-    .line-height-50px {
+    .line-height-50px, [css-line-height="50px"] {
         line-height: 50px;
     }
 }
@@ -2228,6 +2236,10 @@
         max-width: calc(100vw - 40px);
     }
 
+    .max-width-unset {
+        max-width: unset;
+    }
+
     @media (max-width: 1280px) {        
         .-dw1280px-max-width-960px, [css-dw1280px-max-width="960px"] {
             max-width: 960px;
@@ -2369,6 +2381,18 @@
     [css-aspect-ratio="1 / 1"] {
         aspect-ratio: 1 / 1;
     }
+    
+    [css-aspect-ratio="1366 / 768"] {
+        aspect-ratio: 1366 / 768;
+    }
+    
+    [css-aspect-ratio="768 / 1024"] {
+        aspect-ratio: 768 / 1024;
+    }
+    
+    [css-aspect-ratio="375 / 812"] {
+        aspect-ratio: 375 / 812;
+    }
 }
 
 @media screen {
@@ -2500,6 +2524,10 @@
 
     .padding-right-10px, [css-padding-right="10px"] {
         padding-right: 10px;
+    }
+
+    .padding-right-20px, [css-padding-right="20px"] {
+        padding-right: 20px;
     }
 
     .padding-y-10px {
@@ -2828,14 +2856,24 @@
         text-transform: lowercase;
     }
 
-    .text-transform-uppercase {
+    .text-transform-uppercase, [css-text-transform="uppercase"] {
         text-transform: uppercase;
+    }
+}
+
+@media screen {
+    .transform-origin-center-center {
+        transform-origin: center center;
     }
 }
 
 @media screen {
     .top-0 {
         top: 0;
+    }
+
+    .top-50pct {
+        top: 50%;
     }
 
     .top-5px, [css-top="5px"] {

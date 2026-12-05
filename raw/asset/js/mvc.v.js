@@ -1090,14 +1090,15 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                         }
                                     }
     
-                                } else {
+                                } 
+                                else {
     
-                                    var vp = dom.body.find('page[data-page="/dashboard/*/media"]');
+                                    var vp = dom.body.find('page[data-page="/dashboard/*/*/media"]');
                                     //alert("Attempting to fetch files");
                                     github.repos.contents({
-                                        owner: window.owner.login,
+                                        owner: get[1],
                                         path: "/raw/media/media.json",
-                                        repo: get[1]
+                                        repo: get[2]
                                     }, {
                                         accept: "application/vnd.github.raw"
                                     }).then((data)=>{
@@ -2206,7 +2207,8 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 ajax('raw/asset/json/templates.json').then(a);
                                 resolve(route);
                             }
-                        } else {
+                        } 
+                        else {
                             var vp = dom.body.find("page[data-page='" + route.page + "']");
                             console.log(2194, {vp})
                             
@@ -2416,22 +2418,42 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                         if (get[2] === "preview") {
                             var vp = dom.body.find('[data-page="' + route.page + '"]');
                             var iframe = vp.find('iframe');
-                            iframe.name = "iframe-" + get[1];
-                            //controller.templates.preview(iframe);
+                            var dmn = window.location.hostname.split(".");
+                            var tld = dmn[dmn.length - 1];
+                            if(tld === "localhost") {
+                                var src = ("https://" + get[1] + ".dompad.localhost").toLowerCase();
+                            } else {
+                                var src = ("https://" + get[1] + ".dompad.workers.dev").toLowerCase();
+                            }
+                            iframe.src = src;
+                            function presize() {
+                                var card = iframe.parentElement;
+                                var aspect = card.getAttribute('css-aspect-ratio');
+                                var width = aspect.split("/")[0].replaceAll(" ", "");
+                                var height = aspect.split("/")[1].replaceAll(" ", "");
+                                var availableWidth = card.clientWidth;
+                                var availableHeight = card.clientHeight;
+                                var scaleX = availableWidth / width;
+                                var scaleY = availableHeight / height;                                
+                                var scale = Math.min(scaleX, scaleY);
+                                iframe.style.height = height + "px";
+                                iframe.style.width = width + "px";
+                                iframe.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
+                                console.log(2430, {card, scale}, {availableWidth, availableHeight}, {width, height});
+                            }
+                            presize();
+                            window.addEventListener("resize", () => {
+                                presize();
+                            });
                         }
 
                     }
 
-                } else {
-
-                    var params = {
-                        owner: "dompad",
-                        path: "/",
-                        repo: "preview"
-                    };
-                    var settings = {};
-                    github.repos.contents(params, settings).then(data=>{
-                        data = data.filter(row=>row.type === "dir")
+                } 
+                else {
+                    
+                    ajax("/raw/asset/json/templates.json").then(json=>{
+                        var data = JSON.parse(json);
                         console.log(319, {
                             data
                         });
@@ -2446,7 +2468,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 template.find('ico').dataset.href = "/" + root + "/" + name + "/editor/";
                                 //mtemplate.find('text').dataset.href = "/templates/" + name + "/";
                                 template.find('text').textContent = name;
-                                template.find('picture').dataset.href = "/" + root + "/" + name + "/preview/";
+                                template.find('picture').dataset.href = "/" + root + "/" + name.toLowerCase() + "/preview/";
                                 feed.insertAdjacentHTML('beforeend', template.outerHTML);
                                 x++;
                             } while (x < data.length);
