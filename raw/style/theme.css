@@ -1273,7 +1273,7 @@
 }
 
 @media screen {
-    .flex-wrap-wrap {
+    .flex-wrap-wrap, [css-flex-wrap="wrap"] {
         flex-wrap: wrap;
     }
 }

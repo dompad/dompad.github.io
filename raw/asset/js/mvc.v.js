@@ -2459,6 +2459,14 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             var vp = dom.body.find('[data-page="' + route.page + '"]');
                             vp.find("[data-name='name']").textContent = row.name;
                             vp.find("[data-name='description']").textContent = row.description;
+                            $(vp.find("[data-name='media']").children).attr("css-display", "none")
+                            if(row.media.length > 0) {
+                                var m = 0;
+                                do {
+                                    vp.find("[data-name='media'] [data-value='" + row.media[m] + "']").removeAttribute("css-display");
+                                    m++;
+                                } while(m < row.media.length)
+                            }
                             var el = document.createElement("img");
                             el.src = "/raw/asset/png/template/template." + row.name + ".png";
                             vp.find("[data-name='image']").innerHTML = el.outerHTML;
