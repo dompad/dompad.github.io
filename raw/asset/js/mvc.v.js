@@ -2439,7 +2439,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 iframe.style.height = height + "px";
                                 iframe.style.width = width + "px";
                                 iframe.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
-                                console.log(2430, {card, scale}, {availableWidth, availableHeight}, {width, height});
+                                //console.log(2430, {card, scale}, {availableWidth, availableHeight}, {width, height});
                             }
                             presize();
                             window.addEventListener("resize", () => {
