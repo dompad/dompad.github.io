@@ -547,13 +547,23 @@ async function viewPage(vp) {
             var pg = await ajax(path);
             vp.shadowRoot.innerHTML = pg;
 
+            var hostname = window.location.hostname;
+            var dmn = hostname.split(".");
+            var tld = dmn[dmn.length - 1];
+            if(tld === "localhost") {
+                var host = "https://dompad.localhost";
+            }
+            else {
+                var host = "https://dompad.pages.dev";
+            }
+
             const reset = document.createElement("link");
             reset.setAttribute("rel", "stylesheet");
-            reset.setAttribute("href", "https://dompad.localhost/raw/asset/css/reset.css");
+            reset.setAttribute("href", host + "/raw/asset/css/reset.css");
 
             const cssgg = document.createElement("link");
             cssgg.setAttribute("rel", "stylesheet");
-            cssgg.setAttribute("href", "https://dompad.localhost/raw/asset/css/gg.css");
+            cssgg.setAttribute("href", host + "/raw/asset/css/gg.css");
 
             const build = document.createElement("link");
             build.setAttribute("rel", "stylesheet");
