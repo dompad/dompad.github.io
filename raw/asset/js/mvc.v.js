@@ -385,6 +385,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 var index = window.global.dashboard.routes.indexOf(get[3]);
                                 dom.body.find('main nav > block').children[1].children[index].find('.gg-chevron-down').click();
                             }
+                            
                             if (get[3] === "build") {
                                 var vp = dom.body.find('pages[data-page="/dashboard/*/*/build"]');
                                 var iframe = vp.find('iframe');
@@ -419,7 +420,8 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 controller.build.else(iframe);    
                                 dom.body.classList.remove('overflow-hidden');
     
-                            }                            
+                            }         
+                            
                             if (get[3] === "config") {
                                 var vp = dom.body.find('block[data-page="' + route.page + '"]');
                                 console.log(391, {route});
@@ -711,6 +713,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                     resolve(route);
                                 }
                             }
+                            
                             if (get[3] === "files") {
                                 if (get.length > 3) {
                                     if (get[3] === "file") {
@@ -824,6 +827,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                     }
                                 }
                             }
+                            
                             if (get[3] === "media") {
     
                                 if (get[3]) {
@@ -1205,6 +1209,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 }
     
                             }
+                            
                             if (get[3] === "merch") {
     
                                 if (get.length > 4) {
@@ -1711,6 +1716,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                     )
                                 }
                             }
+                            
                             if (get[3] === "pages") {
     
                                 if (get.length > 4) {
@@ -2033,6 +2039,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                     resolve(route);
                                 }
                             }
+                            
                             if (get[3] === "posts") {
                                 if (get[4] === "post") {
                                     var vp = dom.body.find('pages[data-page="/dashboard/*/*/posts/*"]');
@@ -2087,10 +2094,26 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                                         })
                                                         var img = document.createElement('img');
                                                         img.className = "height-100pct object-fit-cover position-absolute width-100pct";
-                                                        img.src = res;
+                                                        img.src = await blobUrlToBase64(res);
+                                                        img.dataset.source = data.image;
                                                         image.innerHTML = img.outerHTML;
                                                     } catch (e) {
                                                         console.log(862, e);
+                                                    }
+                                                    async function blobUrlToBase64(blobUrl) {
+                                                      const response = await fetch(blobUrl);      // Fetch the Blob
+                                                      const blob = await response.blob();         // Convert response to Blob
+                                                    
+                                                      return new Promise((resolve, reject) => {
+                                                        const reader = new FileReader();
+                                                        reader.onload = () => {
+                                                          // Remove "data:*/*;base64," prefix
+                                                          const base64 = reader.result;
+                                                          resolve(base64);
+                                                        };
+                                                        reader.onerror = reject;
+                                                        reader.readAsDataURL(blob);               // Convert Blob → Base64
+                                                      });
                                                     }
     
                                                     title.value = data.title;
@@ -2138,6 +2161,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                     resolve(route);
                                 }
                             } 
+                            
                             if (get[3] === "setup") {
                                 var vp = dom.body.find('[data-page="/setup"]');
                                 if (get.length > 1) {} else {
@@ -2151,7 +2175,8 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                     $(vp.all('block[data-step]')[0]).removeClass('display-none');
                                 }
                                 resolve(route);
-                            } 
+                            }
+                            
                             if (get[3] === "style") {
                                 var a = async(d)=>{
                                     //data = data.filter(row=>row.type === "dir")

@@ -2331,6 +2331,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
     },
 
     media: {
+        
         delete: async (slugs) => {
             //console.log(2443, slugs);
 
@@ -3370,9 +3371,10 @@ window.mvc.c ? null : (window.mvc.c = controller = {
 
             if (body && description && image && title) {
 
+                var s = form.find('[type="file"]').closest("card").firstElementChild.find('img').dataset.source;
                 var row = {
                     description,
-                    image: image.startsWith("data:") ? "/raw/posts/" + slug + "/image." + extFromURI(image) : image,
+                    image: image.startsWith("https:") ? image : (s ? s : null),
                     slug,
                     title,
                     created
@@ -3419,7 +3421,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     if (exists === false) {
                         json.push(row);
                     }
-                } catch (e) {
+                } 
+                catch (e) {
                     var j = [];
                     var json = [row];
                 }
@@ -3434,6 +3437,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                 row.category ? html.find('head meta[name="category"]').setAttribute("content", row.category) : null;
                 html.find('head meta[name="description"]').setAttribute("content", row.description);
                 row.tags ? html.find('head meta[name="keywords"]').setAttribute("content", row.tags.join(', ')) : html.find('head meta[name="keywords"]').remove();
+                html.find('head meta[name="image"]').setAttribute("content", row.image ? row.image : "/raw/posts/" + slug + "/image." + image.split(';base64,')[0].split('/')[1]);
                 html.find('body article').innerHTML = body;
 
                 //PUSH
@@ -3447,15 +3451,17 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     path: "raw/posts/posts.json"
                 }, {
                     content: image.split(';base64,')[1],
-                    path: "raw/posts/" + slug + "/image." + image.split(';base64,')[0].split('/')[1],
+                    path: (row.image ? row.image : "raw/posts/" + slug + "/image." + image.split(';base64,')[0].split('/')[1]).replace(/^\/+/, ''),
                     type: "base64"
                 }, {
                     content: html.outerHTML,
                     path: "raw/posts/" + slug + "/index.html"
-                }, {
+                }];
+                row.image = row.image ? row.image : "/raw/posts/" + slug + "/image." + image.split(';base64,')[0].split('/')[1];
+                array.push({
                     content: JSON.stringify(row, null, 4),
                     path: "raw/posts/" + slug + "/index.json"
-                }];
+                });
                 console.log(2452, 'controller.merch.update', "array", {
                     array
                 });
@@ -3474,12 +3480,12 @@ window.mvc.c ? null : (window.mvc.c = controller = {
         },
 
         delete: async (slugs) => {
-            //console.log(2443, slugs);
+            console.log(2443, slugs);
 
             try {
                 var res = await github.repos.contents({
-                    owner: owner.login,
-                    repo: GET[1],
+                    owner: GET[1],
+                    repo: GET[2],
                     path: "/raw/posts/posts.json"
                 }, {
                     accept: "application/vnd.github.raw",
@@ -3520,8 +3526,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             if (0 < 1) {
                 var params = {
                     message: "Delete " + titles + " from Posts",
-                    repo: GET[1],
-                    owner: window.owner.login
+                    repo: GET[2],
+                    owner: GET[1]
                 };
                 var array = [{
                     content: JSON.stringify(posts, null, 4),
@@ -3546,7 +3552,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     params
                 });
                 await github.crud.update(params, array);
-                ('/dashboard/:get/posts/').router();
+                ('/dashboard/:get/:get/posts/').router();
             }
         },
 

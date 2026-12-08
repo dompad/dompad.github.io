@@ -56,6 +56,7 @@ window.mvc.m ? null : (window.mvc.m = model = {
                         var title = doc.head.find("title") ? doc.head.find("title").textContent : null;
                         var description = doc.head.find('[name="description"]') ? doc.head.find('[name="description"]').content : null;
                         var picture = doc.head.find('[name="image"]') ? doc.head.find('[name="image"]').content : null;
+                        console.log(59, {body, title, description, picture});
                         
                         title && feed.find("[data-name='title']") ? feed.find("[data-name='title']").textContent = title : null;
                         description && feed.find("[data-name='description']") ? feed.find("[data-name='description']").textContent = description : null;
@@ -66,7 +67,7 @@ window.mvc.m ? null : (window.mvc.m = model = {
                             feed.find("[data-name='image']").innerHTML = el.outerHTML;
                         }
                         
-                        console.log(59, {doc, body, title, description, picture});
+                        console.log(70, {doc, body, title, description, picture});
                         var html = feed.outerHTML;
                     } catch (e) {
                         console.log(e);
@@ -341,15 +342,17 @@ window.mvc.m ? null : (window.mvc.m = model = {
                                 var elem = 0 < 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
                                 console.log(205, elem, feed);
     
-                                var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
+                                var date = elem.find('[data-name="date"]');
                                 var title = elem.find("[data-name='title']");
                                 var description = elem.find('[data-name="description"]');
                                 var picture = elem.find('[data-name="image"]');
+                                var href = elem.getAttribute("data-name") === "href" ? elem : elem.find('[data-name="href"]');
     
-                                0 < 1 ? console.log(57, {
+                                0 < 1 ? console.log(350, {
                                     title,
                                     post,
-                                    picture
+                                    picture,
+                                    href
                                 }) : null;
     
                                 if (post) {
@@ -362,6 +365,20 @@ window.mvc.m ? null : (window.mvc.m = model = {
                                         var el = document.createElement("img");
                                         el.src = post.image;
                                         picture.innerHTML = el.outerHTML;
+                                    }
+                                    if(href) {
+                                        var dir = rout.ed.dir(href.dataset.value);
+                                        var hrf = [];
+                                        dir.forEach(d => {
+                                            if(d.startsWith(":")) {
+                                                var val = d.split(":")[1];
+                                                var v = post[val];
+                                            } else {
+                                                var v = d;
+                                            }
+                                            hrf.push(v);
+                                        });
+                                        href.dataset.href = "/" + hrf.join("/");
                                     }
                                 }
     
