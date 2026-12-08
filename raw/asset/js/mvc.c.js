@@ -3359,6 +3359,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             var description = form.find('[data-after="Description"]').closest('box').find('textarea').value.length > 0 ? form.find('[data-after="Description"]').closest('box').find('textarea').value : null;
             var body = form.find('[contenteditable]').innerHTML.length > 0 ? form.find('[contenteditable]').innerHTML : "";
             var created = Math.floor(Date.now() / 1000);
+            var updated = Math.floor(Date.now() / 1000);
 
             console.log({
                 title,
@@ -3413,6 +3414,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                         do {
                             if (json[js].slug === slug) {
                                 var exists = true;
+                                console.log('exists', json[js]);
+                                row.created = json[js].created;
                                 json[js] = row;
                             }
                             js++;

@@ -73,7 +73,8 @@ window.mvc.m ? null : (window.mvc.m = model = {
                         console.log(e);
                     }
                 }
-            } else {
+            } 
+            else {
                 if (json.length === 1) {
                     media = json[0];
                     //console.log(878, media);
@@ -332,7 +333,8 @@ window.mvc.m ? null : (window.mvc.m = model = {
     
                             var p = 0;
                             var html = "";
-    
+
+                            posts.sort((a, b) => b.created - a.created);
                             //posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
                             console.log(212, posts);
     
@@ -357,13 +359,14 @@ window.mvc.m ? null : (window.mvc.m = model = {
     
                                 if (post) {
                                     feed.dataset.slug && post.slug ? elem.dataset.href = feed.dataset.slug.replace('*', post.slug) : null;
-                                    date && post.date ? (date.textContent = post.date ? date.textContent = mvc.m.date.time(post.date) : date.remove()) : null;
+                                    date && post.date ? (date.textContent = mvc.m.date.time(post.date)) : null;
                                     title && post.title ? title.textContent = post.title : null;
                                     description && post.description ? description.textContent = post.description : null;
                                     if (picture && post.image) {
                                         picture.dataset.src = post.image.startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
                                         var el = document.createElement("img");
                                         el.src = post.image;
+                                        console.log(post.image);
                                         picture.innerHTML = el.outerHTML;
                                     }
                                     if(href) {
