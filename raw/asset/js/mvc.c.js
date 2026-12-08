@@ -3579,6 +3579,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     }) : null;
                     feed.innerHTML = "";
                     if (data.length > 0) {
+                        data.sort((a, b) => b.created - a.created);
                         //vp.all('card')[1].find('box').classList.remove('display-none');
                         var html = "";
                         var d = 0;

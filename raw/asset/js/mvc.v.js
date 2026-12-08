@@ -2156,7 +2156,6 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                     resolve(route);
                                 } 
                                 else {
-                                    const user = await github.user.get();
                                     controller.posts.read(get[2]);
                                     resolve(route);
                                 }
