@@ -3589,8 +3589,10 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                             var slug = row.slug;
                             var card = byId('template-feed-dashboard-posts').content.firstElementChild.cloneNode(true);
                             //card.find('[placeholder="Title"]').setAttribute('value', title);
-                            card.find('[placeholder="Title"]').textContent = title;
-                            card.find('[placeholder="Title"]').dataset.href = "/dashboard/:get/:get/posts/post/" + slug + "/";
+                            card.find('[data-name="title"]').textContent = title;   
+                            card.find('[data-name="slug"]').textContent = slug;  
+                            card.find('[data-name="date"]').textContent = model.time.unix(row.created);
+                            card.find('[data-name="title"]').closest("box").dataset.href = "/dashboard/:get/:get/posts/post/" + slug + "/";
                             card.find('.gg-tag').closest('text').dataset.href = "/dashboard/:get/:get/posts/post/" + slug + "/";
                             html += card.outerHTML;
                             //feed.insertAdjacentHTML('beforeend', html);

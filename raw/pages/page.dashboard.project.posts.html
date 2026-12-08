@@ -34,7 +34,7 @@
     <block class="-dw480px-margin-10px flex-grow-1 margin-20px">
         <template id="template-feed-dashboard-posts">
             <card class="background-color-ccc border-radius-10px">
-                <row class="justify-content-space-between">
+                <row class="align-items-center justify-content-space-between">
                     <box>
                         <label class="align-items-center display-flex justify-content-center">
                             <input onchange="controller.pages.select(event.target)" type="checkbox">
@@ -43,10 +43,12 @@
                             </ico>
                         </label>
                     </box>
-                    <box class="flex-1" css-width="calc(100% - 100px)">
-                        <row>
-                            <text class="display-block flex-1 font-size-16px font-weight-bolder line-height-50px overflow-hidden text-overflow-ellipsis white-space-nowrap" disabled placeholder="Title" type="text"></text>
-                        </row>
+                    <box class="flex-1 padding-y-10px" css-width="calc(100% - 100px)">
+                        <column>
+                            <text class="display-block flex-1 font-size-16px font-weight-bolder overflow-hidden text-overflow-ellipsis white-space-nowrap" data-name="title"></text>
+                            <text class="display-block flex-1 font-size-16px overflow-hidden text-overflow-ellipsis white-space-nowrap" data-name="slug"></text>
+                            <text class="display-block flex-1 font-size-16px overflow-hidden text-overflow-ellipsis white-space-nowrap" data-name="date"></text>
+                        </column>
                     </box>
                     <box data-tap="controller.posts.delete([rout.ed.dir(event.target.closest('box').previousElementSibling.find('[data-href]').dataset.href).splice(4,5).join('/')])">
                         <row>
