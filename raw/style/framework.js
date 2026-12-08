@@ -400,7 +400,7 @@ framework.tools.close = function(target) {
     var tools = pages.previousElementSibling;
     pages.removeAttribute('css-dw800px-margin-top');
     tools.setAttribute('css-display', 'none');
-    tools.setAttribute('css-dw800px-bottom', '100%');
+    //tools.setAttribute('css-dw800px-bottom', '100%');
 }
 framework.tools.elements = function(target) {
     var button = target.closest("[data-value]");
