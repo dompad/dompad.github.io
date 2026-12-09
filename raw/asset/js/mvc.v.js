@@ -118,8 +118,10 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                 }
             }
             if (root === "dashboard") {
+                
                 //console.log(107, root, get);
                 controller.nav.hide();
+                
                 if (get.length > 2) { 
 
                     var isLogin = await github.oauth.verify();
@@ -381,6 +383,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                         //resolve(route);
     
                         if (get.length > 3) {
+                            
                             if (global.dashboard.routes.includes(get[3])) {
                                 var index = window.global.dashboard.routes.indexOf(get[3]);
                                 dom.body.find('main nav > block').children[1].children[index].find('.gg-chevron-down').click();
@@ -2231,6 +2234,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 ajax('raw/asset/json/templates.json').then(a);
                                 resolve(route);
                             }
+                            
                         } 
                         else {
                             var vp = dom.body.find("page[data-page='" + route.page + "']");

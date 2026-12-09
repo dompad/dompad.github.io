@@ -2760,6 +2760,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
     },
 
     new: {
+        
         app: async (target) => {
             var form = target.closest('form');
             var title = form.find('input').value;
@@ -4507,7 +4508,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                 var data = JSON.stringify({
                     //description: about,
                     name: title,
-                    //owner: user.login,
+                    owner: GET[1],
                     //private: true
                 });
                 const dataType = "POST";
@@ -4527,12 +4528,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                 steps[0].find('card').innerHTML = html;
                 var s = async (data) => {
                     steps[0].find('card').innerHTML = "";
-                    var confirm = 0 > 1 ? await modal.confirm({
-                        body: "Do you want to create a logo or skip this wizard?",
-                        title: "App Created"
-                    }, ["Skip", "Continue"]) : null;
                     if (confirm) {
-                        var href = "/new/app/" + data.name + "/";
+                        var href = "/dashboard/" + GET[1] + "/";
                         href.router();
                     } else {
                         var name = data.name;
@@ -4547,9 +4544,49 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     alert('Failed to create repository.')
                     //steps[0].find('card').innerHTML = "";
                 }
-                0 > 1 ? 
-                    github.repos.generate(params, settings).then(s).catch(ss) : 
-                    github.repos.create(settings).then(s).catch(ss);
+                //0 > 1 ? 
+                    //github.repos.generate(params, settings).then(s).catch(ss) : 
+                    //github.repos.create(settings).then(s).catch(ss);
+
+                
+                var account = await github.users.get({
+                    username: GET[1]
+                });
+                console.log(4555, {account});
+                if(account.type === "Organization") {
+                    var orgs = await github.user.orgs({
+                        query: {
+                            per_page: 100
+                        }
+                    }, {
+                        cache: "reload"
+                    });
+                    var exists = orgs.some(u => u.login === GET[1]);
+                    console.log(2276, {orgs, exists});
+                    if(exists === true) {
+                        try {
+                            var createRepo = await github.orgs.repos({
+                                owner: GET[1]
+                            }, {
+                                data: JSON.stringify({
+                                    name: title  
+                                }),
+                                dataType: "POST"
+                            });
+                            console.log({createRepo});
+                            ("/dashboard/" + GET[1]).router();
+                            steps[0].find('card').innerHTML = "";
+                        } catch(e) {
+                            
+                        }
+                    }                    
+                }
+                else if(account.type === "User") {
+                    var myAccount = await github.user.get();
+                    if(account.login === myAccount.login) {
+                        github.repos.create(settings).then(s).catch(ss);
+                    }
+                }
             }
         },
 

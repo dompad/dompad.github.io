@@ -18,6 +18,39 @@
                 </column>
             </card>
         </section>
+        <flex class="-mobile-margin-x-10px margin-x-4vw -dw720px-flex-direction-column align-items-center full-state-adjacent flex-direction-row gap-10px justify-content-space-between margin-y-20px" css-width="calc(100% - 8vw)">
+            <form class="background-color-fff border-radius-50px flex-grow-1 line-height-30px max-width-480px width-100pct">
+                <row>
+                    <box>
+                        <section>
+                            <ico>
+                                <n class="gg-search"></n>
+                            </ico>
+                        </section>
+                    </box>
+                    <input class="flex-grow-1 height-50px" placeholder="Search..." type="text">
+                </row>
+            </form>
+            <card class="-hd-max-width-480px -hd-width-100pct">
+                <row class="align-center justify-content-center">
+                    <box class="display-none">
+                        <row class="align-items-center justify-content-space-between">
+                            <ico>
+                                <n class="gg-import"></n>
+                            </ico>
+                        </row>
+                    </box>
+                    <box class="background-color-09721d border-radius-50px color-fff flex-1 line-height-50px padding-x-10px position-relative">
+                        <row class="align-items-center justify-content-center" data-href='/new/:get'>
+                            <ico css-width="30px">
+                                <n class="gg-add"></n>
+                            </ico>
+                            <text class="padding-x-10px">New App</text>
+                        </row>
+                    </box>
+                </row>
+            </card>
+        </flex>
     </block>
     <block class="-hd-margin-x-20px -isauth align-items-center justify-content-space-between z-index-1">
         <column class="width-100pct" id="feed-dashboard-account"></column>
