@@ -5133,113 +5133,103 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     if (index === 2) {
                         var about = steps[2].find('textarea').value;
                         if (about.length > 0) {
-                            var confirm = await modal.confirm({
-                                body: "Are you sure you want to create this project?",
-                                title: "Confirm Setup"
-                            }, ["Cancel", "Continue"]);
-                            if (confirm) {
-                                //Update site.webmanifest
-                                var user = await github.user.get();
-                                github.repos.contents({
+
+                            //Update site.webmanifest
+                            var user = await github.user.get();
+                            github.repos.contents({
+                                owner: GET[1],
+                                repo: GET[2],
+                                path: "/site.webmanifest"
+                            }, {
+                                cache: "reload"
+                            }).then(async (data) => {
+                                var raw = data.content;
+                                var sha = data.sha;
+                                var content = atob(raw);
+                                var json = JSON.parse(content);
+                                json.description = about;
+                                json.icons = [{
+                                    src: "icon.png",
+                                    sizes: "570x570",
+                                    type: "image/png"
+                                }];
+                                json.name = steps[0].find('input').dataset.value;
+                                json["short_name"] = GET[1];
+                                var content = btoa(JSON.stringify(json, null, 2));
+                                var message = "Create site.webmnifest";
+                                var data = {
+                                    content,
+                                    message,
+                                    sha
+                                };
+                                sha ? data.sha = sha : null;
+                                console.log(1708, {
+                                    content,
+                                    data,
+                                    json,
+                                    raw,
+                                    sha
+                                });
+
+                                var upload = 0 < 1 ? await github.repos.contents({
                                     owner: GET[1],
                                     repo: GET[2],
                                     path: "/site.webmanifest"
                                 }, {
-                                    cache: "reload"
-                                }).then(async (data) => {
-                                    var raw = data.content;
-                                    var sha = data.sha;
-                                    var content = atob(raw);
-                                    var json = JSON.parse(content);
-                                    json.description = about;
-                                    json.icons = [{
-                                        src: "icon.png",
-                                        sizes: "570x570",
-                                        type: "image/png"
-                                    }];
-                                    json.name = steps[0].find('input').value;
-                                    json["short_name"] = GET[1];
-                                    var content = btoa(JSON.stringify(json, null, 2));
-                                    var message = "Create site.webmnifest";
-                                    var data = {
+                                    data: JSON.stringify({
                                         content,
                                         message,
                                         sha
-                                    };
-                                    sha ? data.sha = sha : null;
-                                    console.log(1708, {
-                                        content,
-                                        data,
-                                        json,
-                                        raw,
-                                        sha
+                                    }),
+                                    dataType: "PUT"
+                                })
+                                .then(function(data) {
+                                    console.log(1805, {
+                                        data
                                     });
+                                    window.location.pathname.router();
+                                }) : null;
+                            }).catch(async(e) => {
+                                var raw = btoa('{}');
+                                var content = atob(raw);
+                                var json = JSON.parse(content);
+                                json.description = about;
+                                json.name = steps[0].find('input').value;
+                                json["short_name"] = GET[2];
+                                var content = btoa(JSON.stringify(json, null, 2));
+                                var message = "Create site.webmnifest";
+                                var data = {
+                                    content,
+                                    message
+                                };
+                                //sha ? data.sha = sha : null;
+                                console.log(1708, {
+                                    content,
+                                    data,
+                                    json,
+                                    raw
+                                });
 
-                                    var upload = 0 < 1 ? await github.repos.contents({
-                                        owner: GET[1],
-                                        repo: GET[2],
-                                        path: "/site.webmanifest"
-                                    }, {
-                                        data: JSON.stringify({
-                                            content,
-                                            message,
-                                            sha
-                                        }),
-                                        dataType: "PUT"
-                                    })
-                                    .then(function(data) {
-                                        console.log(1805, {
-                                            data
-                                        });
-                                        window.location.pathname.router();
-                                    }) : null;
-                                }).catch(async(e) => {
-                                    alert('There is no site wemanifest.');
-                                    var raw = btoa('{}');
-                                    var content = atob(raw);
-                                    var json = JSON.parse(content);
-                                    json.description = about;
-                                    json.icons = [{
-                                        src: "icon.png",
-                                        sizes: "570x570",
-                                        type: "image/png"
-                                    }];
-                                    json.name = steps[0].find('input').value;
-                                    json["short_name"] = GET[1];
-                                    var content = btoa(JSON.stringify(json, null, 2));
-                                    var message = "Create site.webmnifest";
-                                    var data = {
+                                var upload = 0 < 1 ? await github.repos.contents({
+                                    owner: GET[1],
+                                    repo: GET[2],
+                                    path: "/site.webmanifest"
+                                }, {
+                                    data: JSON.stringify({
                                         content,
                                         message
-                                    };
-                                    //sha ? data.sha = sha : null;
-                                    console.log(1708, {
-                                        content,
-                                        data,
-                                        json,
-                                        raw
+                                    }),
+                                    dataType: "PUT"
+                                }).then(function(data) {
+                                    console.log(1805, {
+                                        data
                                     });
-
-                                    var upload = 1 > 0 ? await github.repos.contents({
-                                        owner: user.login,
-                                        repo: GET[1],
-                                        path: "/site.webmanifest"
-                                    }, {
-                                        data: JSON.stringify({
-                                            content,
-                                            message
-                                        }),
-                                        dataType: "PUT"
-                                    }).then(function(data) {
-                                        console.log(1805, {
-                                            data
-                                        });
-                                        window.location.pathname.router();
-                                    }).catch(async(e)=>{
-                                        alert('Could not create site webmanifest.');
-                                    }) : null;
-                                });
-                            }
+                                    window.location.pathname.router();
+                                }).catch(async(e)=>{
+                                    alert('Could not create site webmanifest.');
+                                }) : null;
+                            });  
+                            
                         } else {
                             modal.alert({
                                 body: "A description is required in order to proceed.",

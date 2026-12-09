@@ -75,6 +75,11 @@ href:empty:before {
     color: #aaa;
 }
 
+picture:empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 picture:empty:before {
     content: '';
     color: #aaa;

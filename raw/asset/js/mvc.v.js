@@ -132,30 +132,20 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                         console.log(121, "Token valid", {isLogin});
                         //alert(121 + " - " + await github.oauth.verify());
                         
-                        var repository = await github.repos.get({
-                            owner: get[1],
-                            repo: get[2]
-                        }, {
-                            accept: "application/vnd.github.raw",
-                            cache: "reload"
-                        });
-                        if (repository.private) {
-                            dom.body.find('[data-page="/dashboard/*"]').setAttribute('github-repo-private', repository.private);
-                        }
-
                         var project = dom.body.find('main nav').find('[placeholder="Project Name"]');
                         var link = dom.body.find('main nav').find('[placeholder="Link"]');
                         var username = dom.body.find('main nav').find('[placeholder="username"]');
                         
-                        link.textContent = get[1];
-    
+                        project.textContent = get[2];
                         username.textContent = get[1];
                         username.closest('box').dataset.href = "/" + get[1] + "/" + get[2];
-    
+
+                        //ICON
                         try {
                             var icon = await github.raw.path("/" + get[1] + "/" + get[2] + "/main/icon.svg");
                             project.closest('box').previousElementSibling.find('img').src = "data:image/svg+xml;base64," + icon.content;
-                        } catch (e) {
+                        } 
+                        catch (e) {
                             console.log(e);
                         }
     
@@ -164,14 +154,14 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                         //const user = await github.user.get();
                         try {
                             //alert(get[1] + "/" + get[2])
-                            var json = await github.repos.contents({
+                            var json = 0 > 1 ? await github.repos.contents({
                                 owner: get[1],
                                 path: "/site.webmanifest",
                                 repo: get[2]
                             }, {
                                 accept: "application/vnd.github.raw",
                                 cache: "reload"
-                            });
+                            }) : null;
                             if (json) {
                                 //var content = data.content;
                                 //var raw = atob(content);
@@ -189,7 +179,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                     dom.body.find('main nav').find('[placeholder="Project Name"]').textContent = name;
                                 } else {
                                     const html = await ajax('/raw/asset/html/template/template.setup.html');
-                                    var ppp = 0 < 1 ? await modal.page(html) : dom.body.find('[data-fetch="raw/asset/html/template/template.setup.html"]')
+                                    var ppp = await modal.page(html);
                                     var form = ppp.find('form');
     
                                     //GET index.html
@@ -213,7 +203,8 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                             raw,
                                             sha
                                         });
-                                    } catch (e) {
+                                    } 
+                                    catch (e) {
                                         console.log(e);
                                     }
     
@@ -236,7 +227,8 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                             raw,
                                             sha
                                         });
-                                    } catch (e) {
+                                    } 
+                                    catch (e) {
                                         console.log(e);
                                     }
     
@@ -259,7 +251,8 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                             raw,
                                             sha
                                         });
-                                    } catch (e) {
+                                    } 
+                                    catch (e) {
                                         console.log(e);
                                     }
     
@@ -329,42 +322,81 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 }
                                 resolve(route);
                             }
+                                
+                            //GET index.html
+                            var data = await github.repos.contents({
+                                owner: get[1],
+                                repo: get[2],
+                                path: "/index.html"
+                            }, {
+                                cache: "reload"
+                            });
+                            var raw = data.content;
+                            var sha = data.sha;
+                            var content = atob(raw);
+                            var doc = new DOMParser().parseFromString(content, "text/html");
+                            var title = doc.head.find('title').textContent.length > 0 ? doc.head.find('title').textContent : null;
+                            console.log(807, {
+                                content,
+                                data,
+                                doc,
+                                raw,
+                                sha,
+                                title
+                            });
+    
+                            //GET icon.svg
+                            var data = await github.repos.contents({
+                                owner: get[1],
+                                repo: get[2],
+                                path: "/icon.svg"
+                            }, {
+                                cache: "reload"
+                            });
+                            var raw = data.content;
+                            var sha = data.sha;
+                            //var brand = raw ? "data:image/svg;base64," + raw : null;
+                            var brand = raw ? atob(raw) : null;
+                            console.log(307, {
+                                content: atob(raw),
+                                data,
+                                raw,
+                                sha
+                            });
+                            
+                            var data = await github.repos.contents({
+                                owner: get[1],
+                                repo: get[2],
+                                path: "/site.webmanifest"
+                            }, {
+                                cache: "reload"
+                            });
+                            var raw = atob(data.content);
+                            var sha = data.sha;
+                            var json = JSON.parse(raw);
+                            var about = json.description;
+                            console.log(319, {
+                                data,
+                                json,
+                                raw,
+                                sha
+                            });
                         } 
                         catch (error) {
                             console.log("43.error", {
                                 error
+                            }, {
+                                title,
+                                brand
                             });
                             //if (error.code === 404) {
                             //alert("Setup Project");
                             //}
     
-                            const user = await github.user.get();
-    
                             console.log(498, {
                                 params,
                                 settings
                             });
-    
-                            const aa = async(e)=>{
-                                const html = await ajax('/raw/asset/html/template/template.setup.html');
-                                var ppp = await modal.page(html);
-                                ppp.find('form').classList.remove("display-none");
-                                resolve(route);
-                            }
-    
-                            const bb = (e)=>{}
-    
-                            0 > 1 ? github.repos.contents({
-                                owner: window.owner.login,
-                                path: "/site.webmanifest",
-                                repo: get[1]
-                            }, {
-                                data: JSON.stringify({
-                                    content: btoa(JSON.stringify(json, null, 2)),
-                                    message: "Create site.webmanifest"
-                                }),
-                                dataType: "PUT"
-                            }).then(aa).catch(bb) : null;
     
                             //alert('Set up your application details.');
                             try {
@@ -373,7 +405,27 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 //alert(2);
                                 var ppp = await modal.page(html);
                                 //alert('Ready to set up your application details.');
-                                ppp.find('form').classList.remove("display-none");
+                                var form = ppp.find('form');
+                                form.classList.remove("display-none");
+                                if(title) {
+                                    form.all('block > *')[0].find("input").dataset.value = title;
+                                    form.all('block > *')[0].find("input").value = title;
+                                    $(form.all('block > *')).addClass('display-none');
+                                    $(form.all('form > header box flex')).attr("css-height", "30px");
+                                    $(form.all('form > header box flex')).attr("css-width", "30px");
+                                    $(form.all('form > header box flex')[1]).attr("css-height", "50px");
+                                    $(form.all('form > header box flex')[1]).attr("css-width", "50px");
+                                    $(form.all('block > *')[1]).removeClass('display-none');
+                                    controller.setup.iro('#' + colors.random());   
+                                    if(brand) {
+                                        $(form.all('block > *')).addClass('display-none');
+                                        $(form.all('form > header box flex')).attr("css-height", "30px");
+                                        $(form.all('form > header box flex')).attr("css-width", "30px");
+                                        $(form.all('form > header box flex')[2]).attr("css-height", "50px");
+                                        $(form.all('form > header box flex')[2]).attr("css-width", "50px");
+                                        $(form.all('block > *')[2]).removeClass('display-none');
+                                    }
+                                }
                             } catch(e) {
                                 console.log('374 ', e)
                             }
@@ -603,6 +655,14 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                     if (get[4] === "deploy") {
                                         var columns = vp.all('[github-private-display]');
                                         $(columns).attr('css-display', 'none');
+                                        
+                                        var repository = await github.repos.get({
+                                            owner: get[1],
+                                            repo: get[2]
+                                        }, {
+                                            accept: "application/vnd.github.raw",
+                                            cache: "reload"
+                                        });
                                         if (repository.private === true) {
                                             vp.find('[github-private-display="true"]').setAttribute('css-display', 'flex');
                                             vp.find('[github-private-display="false"]').setAttribute('css-display', 'none');
@@ -678,6 +738,13 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 else {
                                     var cards = vp.all('card');
                                     var general = cards[0];
+                                    var repository = await github.repos.get({
+                                        owner: get[1],
+                                        repo: get[2]
+                                    }, {
+                                        accept: "application/vnd.github.raw",
+                                        cache: "reload"
+                                    });
                                     general.find('input[placeholder="Shortname"]').value = repository.name;
                                     general.find('input[placeholder="Shortname"]').closest('box').nextElementSibling.firstElementChild.classList.remove('opacity-50pct');
                                     general.find('input[type="checkbox"]').checked = repository.is_template;
@@ -2237,6 +2304,13 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             
                         } 
                         else {
+                            var repository = await github.repos.get({
+                                owner: get[1],
+                                repo: get[2]
+                            }, {
+                                accept: "application/vnd.github.raw",
+                                cache: "reload"
+                            });
                             var vp = dom.body.find("page[data-page='" + route.page + "']");
                             console.log(2194, {vp})
                             
