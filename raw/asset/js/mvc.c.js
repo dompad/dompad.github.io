@@ -4526,24 +4526,6 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                 });
                 var html = await ajax("/raw/asset/html/template/template.loader.new.app.html");
                 steps[0].find('card').innerHTML = html;
-                var s = async (data) => {
-                    steps[0].find('card').innerHTML = "";
-                    if (confirm) {
-                        var href = "/dashboard/" + GET[1] + "/";
-                        href.router();
-                    } else {
-                        var name = data.name;
-                        console.log('repos.generate ' + name, {
-                            data
-                        });
-                        var href = "/dashboard";
-                        href.router();
-                    }
-                }
-                var ss = () => {
-                    alert('Failed to create repository.')
-                    //steps[0].find('card').innerHTML = "";
-                }
                 //0 > 1 ? 
                     //github.repos.generate(params, settings).then(s).catch(ss) : 
                     //github.repos.create(settings).then(s).catch(ss);
@@ -4584,6 +4566,24 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                 else if(account.type === "User") {
                     var myAccount = await github.user.get();
                     if(account.login === myAccount.login) {
+                        var s = async (data) => {
+                            steps[0].find('card').innerHTML = "";
+                            if (confirm) {
+                                var href = "/dashboard/" + GET[1] + "/";
+                                href.router();
+                            } else {
+                                var name = data.name;
+                                console.log('repos.generate ' + name, {
+                                    data
+                                });
+                                var href = "/dashboard";
+                                href.router();
+                            }
+                        }
+                        var ss = () => {
+                            alert('Failed to create repository.')
+                            //steps[0].find('card').innerHTML = "";
+                        }
                         github.repos.create(settings).then(s).catch(ss);
                     }
                 }
