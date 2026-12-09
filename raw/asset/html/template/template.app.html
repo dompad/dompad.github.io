@@ -1,15 +1,58 @@
 <html>
     <head>
         <title></title>
-        <meta name='viewport' content='width=device-width,initial-scale=1.0,maximum-scale=1.0'>
-        <meta http-equiv='Content-Type' content='text/html; charset=utf-8'>
-        <meta name='apple-mobile-web-app-capable' content='yes'>
-        <meta name='apple-mobile-web-app-status-bar-style' content=''>
-        <meta name="apple-mobile-web-app-title" content="">
-        <meta name="application-name" content="">
-        <meta name="application-shortname" content="">
-        <meta name="msapplication-TileColor" content="#f26c4f">
-        <meta name='theme-color' content='#f26c4f'>
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style">
+        <meta name="apple-mobile-web-app-title">
+        <meta name="application-name">
+        <meta name="application-shortname">
+        <meta name="msapplication-TileColor">
+        <meta name="theme-color">
+        <base href="/">
+        <script data-src="/raw/asset/js/runtime.js"></script>
+        <script data-src="/raw/asset/js/mvc.js"></script>
+        <script data-src="/raw/asset/js/on.js"></script>
+        <script data-src="/raw/asset/js/router.app.js"></script>
+        <script data-src="/raw/asset/js/touch.js"></script>
+        <script data-src="/raw/asset/js/vanilla.js"></script>
+        <script src="script.js"></script>
+        <link data-href="/raw/asset/css/reset.css" rel="stylesheet">
+        <link data-href="/raw/asset/css/gg.css" rel="stylesheet">
+        <link href="style.css" rel="stylesheet">
+        <script>
+            var scripts = document.head.querySelectorAll("script[data-src]");
+            scripts.forEach(script => {
+                var src = script.dataset.src;
+                const hostname = window.location.hostname;
+                const dmn = hostname.split(".");
+                const tld = dmn[dmn.length - 1];
+                if(tld === "localhost") {
+                    var source = "https://dompad.localhost" + src;
+                }
+                else {
+                    var source = "https://dompad.pages.dev" + src;
+                }
+                console.log({source});
+                script.src = source;
+            });
+            var links = document.head.querySelectorAll("link[data-href]");
+            links.forEach(link => {
+                var src = link.dataset.href;
+                const hostname = window.location.hostname;
+                const dmn = hostname.split(".");
+                const tld = dmn[dmn.length - 1];
+                if(tld === "localhost") {
+                    var source = "https://dompad.localhost" + src;
+                }
+                else {
+                    var source = "https://dompad.pages.dev" + src;
+                }
+                console.log({source});
+                link.href = source;
+            });
+        </script>
     </head>
     <body>
         <boot id="boot"></boot>
