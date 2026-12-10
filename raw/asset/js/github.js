@@ -147,6 +147,37 @@ window.github = {
             );
         }
         ,
+        content: async(params)=>{
+            return new Promise((resolve,reject)=>{
+                fetch("https://raw.githubusercontent.com/" + params.owner + "/" + params.repo + "/" + params.branch + params.resource, {
+                    cache: "reload",
+                    headers: {
+                        Accept: "application/vnd.github.raw",
+                        Authorization: "token " + localStorage.githubAccessToken
+                    }
+                }).then(async(response)=>{
+                    if (response.status === 404) {
+                        var res = await response.json();
+                        var json = {
+                            json: res,
+                            error: new Error(response.status)
+                        }
+                        throw json;
+                    } else {
+                        return response.blob()
+                    }
+                }
+                ).then((blob)=>{
+                    resolve(URL.createObjectURL(blob));
+                }
+                ).catch((e)=>{
+                    reject(e.json)
+                }
+                );
+            }
+            );
+        }
+        ,
         file: (resource)=>{
             return new Promise((resolve,reject)=>{
                 var host = 'https://raw.dompad.workers.dev';

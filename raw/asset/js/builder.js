@@ -65,6 +65,15 @@ async function init() {
                     window.parent.controller.builder.tap(event.target, shadow.lastElementChild);
                 }
             });
+            $(shadow.lastElementChild.all('img[data-src]')).forEach(async(img, i) => {
+                if(img.dataset.src.startsWith("https:")) {
+                    var blob = img.dataset.src;
+                } else {
+                    var blob = await github.raw.path("/" + owner + "/" + repo + "/main" + img.dataset.src);
+                    blob = blob ? "data:" + getMimeTypeFromPath(img.dataset.src) + ";base64," + blob.content : null;
+                }
+                img.src = blob;
+            })
         }
 
         var footer = doc.body.find('body > footer');

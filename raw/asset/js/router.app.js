@@ -73,6 +73,7 @@ String.prototype.router = async function(params) {
             window.GET = rout.ed.dir(path);
 
             //is.iframe(window) ? alert("Router.js 96") : null;
+            console.log(76, {vp});
             vp ? lazyLoad(dom.body.all('[data-src]'), vp) : null;
             //is.iframe(window) ? alert("Router.js 98") : null;
 
@@ -544,36 +545,40 @@ async function viewPage(vp) {
         //console.log(474, {fetch: vp.dataset.fetch, vp, html: vp.innerHTML});
         if (vp.innerHTML === "" && vp.dataset.fetch) {
             var path = vp.dataset.fetch;
-            var pg = await ajax(path);
-            vp.shadowRoot.innerHTML = pg;
-
-            var hostname = window.location.hostname;
-            var dmn = hostname.split(".");
-            var tld = dmn[dmn.length - 1];
-            if(tld === "localhost") {
-                var host = "https://dompad.localhost";
+            try {
+                var pg = await ajax(path);
+                vp.shadowRoot.innerHTML = pg;
+    
+                var hostname = window.location.hostname;
+                var dmn = hostname.split(".");
+                var tld = dmn[dmn.length - 1];
+                if(tld === "localhost") {
+                    var host = "https://dompad.localhost";
+                }
+                else {
+                    var host = "https://dompad.pages.dev";
+                }
+    
+                const reset = document.createElement("link");
+                reset.setAttribute("rel", "stylesheet");
+                reset.setAttribute("href", host + "/raw/asset/css/reset.css");
+    
+                const cssgg = document.createElement("link");
+                cssgg.setAttribute("rel", "stylesheet");
+                cssgg.setAttribute("href", host + "/raw/asset/css/gg.css");
+    
+                const build = document.createElement("link");
+                build.setAttribute("rel", "stylesheet");
+                build.setAttribute("href", "/raw/style" + (rout.es() === "/" ? "/" : rout.es().replace("*", "_") + "/") + "page.css");
+    
+                vp.shadowRoot.prepend(build);
+                vp.shadowRoot.prepend(cssgg);
+                vp.shadowRoot.prepend(reset);
+                //alert('Inserting Page HTML');
+                console.log("router.js 33", path, vp, vp.dataset.fetch);
+            } catch(e) {
+                
             }
-            else {
-                var host = "https://dompad.pages.dev";
-            }
-
-            const reset = document.createElement("link");
-            reset.setAttribute("rel", "stylesheet");
-            reset.setAttribute("href", host + "/raw/asset/css/reset.css");
-
-            const cssgg = document.createElement("link");
-            cssgg.setAttribute("rel", "stylesheet");
-            cssgg.setAttribute("href", host + "/raw/asset/css/gg.css");
-
-            const build = document.createElement("link");
-            build.setAttribute("rel", "stylesheet");
-            build.setAttribute("href", "/raw/style" + (rout.es() === "/" ? "/" : rout.es().replace("*", "_") + "/") + "page.css");
-
-            vp.shadowRoot.prepend(build);
-            vp.shadowRoot.prepend(cssgg);
-            vp.shadowRoot.prepend(reset);
-            //alert('Inserting Page HTML');
-            console.log("router.js 33", path, vp, vp.dataset.fetch);
         }
         const fetching2 = vp.all('[data-fetch]');
         0 > 1 ? console.log(482, {

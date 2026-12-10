@@ -592,6 +592,30 @@ function extFromURI(dataUrl) {
     return mimeToExt[type] || type;
 }
 
+function getExt(url) {
+    const urlObj = new URL(url, 'https://example.com');
+    return urlObj.pathname.split('.').pop();
+}
+
+function getMimeTypeFromPath(path) {
+  const ext = path.split('.').pop().toLowerCase();
+
+  const mimeTypes = {
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    png: 'image/png',
+    gif: 'image/gif',
+    webp: 'image/webp',
+    svg: 'image/svg+xml',
+    bmp: 'image/bmp',
+    ico: 'image/x-icon',
+    tif: 'image/tiff',
+    tiff: 'image/tiff'
+  };
+
+  return mimeTypes[ext] || 'application/octet-stream';
+}
+
 function fullscreen(elem) {
     if (elem.requestFullscreen) {
         elem.requestFullscreen();
@@ -675,7 +699,7 @@ function lazyLoad(images, vp) {
                         var img = lazyImage.find('[data-src]');
                         var src = img.dataset.src;
                         var href = src;
-                        if (is.iframe) {
+                        if (is.iframe(window)) {
                             if (!src.includes("://")) {
                                 var user = await github.user.get();
                                 var c = await github.repos.contents({

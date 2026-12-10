@@ -13,6 +13,7 @@ framework.builder.push = async function() {
         var hdr = header.find('.host[shadow="true"]').shadowRoot.lastElementChild.cloneNode(true);
         $(hdr.all('[contenteditable]')).removeAttr("contenteditable");
         $(hdr.all('[focus]')).removeAttr("focus");
+        $(hdr.all('[src]')).removeAttr("src");
         hdr.removeAttribute('focus');
     }
     var footer = doc.body.querySelector('body > footer');
@@ -20,6 +21,7 @@ framework.builder.push = async function() {
         var ftr = footer.find('.host[shadow="true"]').shadowRoot.lastElementChild.cloneNode(true);
         $(ftr.all('[contenteditable]')).removeAttr("contenteditable");
         $(ftr.all('[focus]')).removeAttr("focus");
+        $(ftr.all('[src]')).removeAttr("src");
         ftr.removeAttribute('focus');
     }
     var shell = '';
@@ -37,12 +39,13 @@ framework.builder.push = async function() {
             var block = shadow.lastElementChild.cloneNode(true);
             $(block.all('[contenteditable]')).removeAttr("contenteditable");
             $(block.all('[focus]')).removeAttr("focus");
+            $(blovk.all('[src]')).removeAttr("src");
             block.removeAttribute('focus');
             blocks.push(block.outerHTML);
             h++;
         } while (h < hosts.length)
+        var page = blocks.join('\n');
     }
-    var page = blocks.join('\n');
 
     var hosts = doc.body.querySelectorAll('body page[data-active="true"] .host[shadow="true"]');
     var css1 = [];
@@ -156,7 +159,7 @@ framework.builder.push = async function() {
         content: shell,
         path: 'raw/style/template.html'
     }, {
-        content: page,
+        content: page ? page : null,
         path: 'raw/pages/' + (dir.length > 0 ? dir.join('/').replace("*", "_") + '/' : '') + 'page.html'
     }, {
         content: stylesheetPage,
@@ -761,12 +764,29 @@ tools.text.padding = function(target) {
 }
 
 tools.image = {};
-tools.image.src = function(target) {
+tools.image.src = async function(target) {
     var toolset = target.closest('[data-mode]');
     var selected = toolset.selected;
     var host = selected.getRootNode();
-    target.value === "" ? selected.find("img").removeAttribute("src") : selected.find("img").setAttribute("src", target.value);
-    console.log(352, 'tools.image.src', {target, toolset, selected, host});
+    if(target.value === "") {
+        selected.find("img").removeAttribute("src");
+    } else {
+        if(target.value.startsWith("https:")) {
+            var blob = target.value;
+        } else {
+            var blob = await github.raw.path("/" + GET[1] + "/" + GET[2] + "/main" + target.value);
+            blob = blob ? "data:" + getMimeTypeFromPath(target.value) + ";base64," + blob.content : null;
+        }
+        if(selected.find("img")) {
+            selected.find("img").setAttribute("src", blob)
+        } else {
+            var el = document.createElement("img");
+            el.setAttribute("src", blob);
+            selected.innerHTML = el.outerHTML;
+        }
+        selected.find("img").setAttribute("data-src", target.value)
+    }
+    console.log(352, 'tools.image.src', {target, toolset, selected, host, blob});
 }
 tools.image.height = function(target) {
     var toolset = target.closest('[data-mode]');
