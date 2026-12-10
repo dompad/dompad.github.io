@@ -159,7 +159,7 @@ framework.builder.push = async function() {
         content: shell,
         path: 'raw/style/template.html'
     }, {
-        content: page ? page : null,
+        content: page ? page : "",
         path: 'raw/pages/' + (dir.length > 0 ? dir.join('/').replace("*", "_") + '/' : '') + 'page.html'
     }, {
         content: stylesheetPage,
