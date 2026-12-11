@@ -169,26 +169,11 @@ window.mvc.m ? null : (window.mvc.m = model = {
                     if (media === "merch") {
                         //var json = await ajax('raw/posts/posts.json')
                         var posts = [];
-                        if (win.self !== win.top) {
-                            var user = await github.user.get();
-                            posts = await github.repos.contents({
-                                owner: user.login,
-                                path: '/raw/merch/merch.json',
-                                repo: window.parent.GET[1]
-                            }, {
-                                accept: "application/vnd.github.raw"
-                            });
-                            0 < 1 ? console.log(890, {
-                                posts,
-                                template
-                            }) : null;
-                        } else {
-                            try {
-                                var res = await ajax('raw/merch/merch.json')
-                                posts = JSON.parse(res);
-                            } catch (e) {
-                                console.log(e);
-                            }
+                        try {
+                            var res = await ajax('raw/merch/merch.json')
+                            posts = JSON.parse(res);
+                        } catch (e) {
+                            console.log(e);
                         }
     
                         //var ancestors = posts.filter(row=>rout.ed.dir(row.slug).length === 1);
@@ -202,12 +187,8 @@ window.mvc.m ? null : (window.mvc.m = model = {
     
                             do {
     
-                                var post = ancestors[p];
-    
-                                0 > 1 ? console.log(70, {
-                                    template
-                                }) : null;
-                                var elem = 0 < 1 ? template.children[p].cloneNode(true) : template.firstElementChild.cloneNode(true);
+                                var post = ancestors[p];                                
+                                var elem = feed.children[p].cloneNode(true);
                                 0 > 1 ? console.log(132, {
                                     ancestors,
                                     post,
@@ -226,12 +207,7 @@ window.mvc.m ? null : (window.mvc.m = model = {
                                         descendants,
                                         posts
                                     }) : null;
-    
-                                    if (win.self !== win.top && dom.body.getAttribute('buildable')) {
-                                        //console.log(178, 'buildable', p);
-                                        elem.dataset.id = Crypto.uid.create(1);
-                                    }
-    
+                                        
                                     var picture = elem.find('picture');
                                     var image = picture.find('img');
                                     0 < 1 ? console.log(94, {
@@ -239,24 +215,13 @@ window.mvc.m ? null : (window.mvc.m = model = {
                                         image,
                                         post
                                     }) : null;
-                                    if (win.self !== win.top && image) {
-                                        var obj = {
-                                            owner: window.parent.owner.login,
-                                            repo: window.webmanifest.short_name,
-                                            resource: post.images[0]
-                                        };
-                                        image.src = await github.raw.blob(obj);
-                                        0 > 1 ? console.log(101, {
-                                            obj,
-                                            src: image.src
-                                        }) : null;
-                                    } else {
-                                        if (!image) {
-                                            var image = win.self.document.createElement('img');
-                                        }
-                                        image.src = post.images[0];
-                                        picture.innerHTML = image.outerHTML;
+                                    
+                                    if (!image) {
+                                        var image = win.self.document.createElement('img');
                                     }
+                                    image.src = post.images[0];
+                                    picture.innerHTML = image.outerHTML;
+                                    
                                     //image && post.images ? image.src = post.images[0] : null;
     
                                     elem.dataset.display = "flex";
@@ -271,7 +236,7 @@ window.mvc.m ? null : (window.mvc.m = model = {
                                     var description = elem.find('[data-value="post.description"], [placeholder="Description"]');
                                     description && post.description ? description.textContent = post.description : null;
     
-                                    var pricing = elem.find('[data-value="post.pricing"]');
+                                    var pricing = elem.find('[data-name="price"]');
                                     function th(row) {
                                         return rout.ed.dir(row.slug)[0] === rout.ed.dir(post.slug)[0]
                                     };
@@ -284,7 +249,7 @@ window.mvc.m ? null : (window.mvc.m = model = {
                                         pricing.textContent = '$' + ListPrice + (SalePrice ? ' - $' + SalePrice : '');
                                     } else {
                                         console.log(256, title, post.slug, {pricing, prices});
-                                        pricing.textContent = '$' + ListPrice;
+                                        pricing.textContent = '$' + prices[0].pricing.ListPrice;
                                     }
     
                                     html += elem.outerHTML;
@@ -304,7 +269,8 @@ window.mvc.m ? null : (window.mvc.m = model = {
     
                                 p++;
     
-                            } while (p < limit);
+                            } 
+                            while (p < limit);
     
                             //feed.innerHTML = html;
     
