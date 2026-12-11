@@ -39,7 +39,7 @@ framework.builder.push = async function() {
             var block = shadow.lastElementChild.cloneNode(true);
             $(block.all('[contenteditable]')).removeAttr("contenteditable");
             $(block.all('[focus]')).removeAttr("focus");
-            $(blovk.all('[src]')).removeAttr("src");
+            $(block.all('[src]')).removeAttr("src");
             block.removeAttribute('focus');
             blocks.push(block.outerHTML);
             h++;

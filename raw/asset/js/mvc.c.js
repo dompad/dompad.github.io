@@ -760,10 +760,11 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     var c = 0;
                     do {
                         var child = children[c];
-                        var j = json[c];
+                        var j = json && json[c];
                         var image = child.find("[data-name='image']");
                         var category = child.find("[data-name='category']");
                         var title = child.find("[data-name='title']");
+                        var price = child.find("[data-name='price'");
                         var date = child.find("[data-name='date']"); 
                         if(j) {
                             console.log(556, {c, child, j}, {category, title, date});
@@ -787,12 +788,14 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                             }
                             j.category && category ? category.textContent = j.category : null;
                             j.title && title ? title.textContent = j.title : null;
-                            j.date && date ? date.textContent = j.date : date.textContent = "";
+                            j.pricing && price ? price.textContent = "$" + j.pricing.ListPrice : price.textContent = "";
+                            j.date && date ? date.textContent = j.date : null;
                         } else {
-                            image.innerHTML = "";
-                            category.textContent = "";
-                            title.textContent = "";
-                            date.textContent = "";
+                            image ? image.innerHTML = "" : null;
+                            category ? category.textContent = "" : null;
+                            title ? title.textContent = "" : null;
+                            price ? price.textContent = "" : null;
+                            date ? date.textContent = "" : null;
                         }
                         c++;
                     } while(c < children.length);

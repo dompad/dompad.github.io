@@ -593,7 +593,8 @@ async function viewPage(vp) {
                                         console.log(e);
                                     }
                                 }                               
-                            } else {
+                            } 
+                            else {
                                 var asset = type;
                                 asset = ["audio", "photo", "video"].includes(asset) ? "media/" + type : type;
                                 var children = media.children;
@@ -618,6 +619,7 @@ async function viewPage(vp) {
                                         var category = child.find("[data-name='category']");
                                         var title = child.find("[data-name='title']");
                                         var date = child.find("[data-name='date']"); 
+                                        var price = child.find("[data-name='price']"); 
                                         if(j) {
                                             console.log(556, {c, child, j}, {category, title, date});
                                             if(j.image && image) {
@@ -638,14 +640,33 @@ async function viewPage(vp) {
                                                     return urlObj.pathname.split('.').pop();
                                                 }
                                             }
+                                            if(j.images && image) {
+                                                try {
+                                                    var img = await github.raw.blob({
+                                                        owner: window.parent.GET[1],
+                                                        repo: window.parent.GET[2],
+                                                        resource: j.images[0]
+                                                    });
+                                                    var el = document.createElement("img");
+                                                    el.src = img;
+                                                    image.innerHTML = el.outerHTML;
+                                                } catch(e) {
+                                                    
+                                                }
+                                                function getExt(url) {
+                                                    const urlObj = new URL(url, 'https://example.com');
+                                                    return urlObj.pathname.split('.').pop();
+                                                }
+                                            }
                                             j.category && category ? category.textContent = j.category : null;
                                             j.title && title ? title.textContent = j.title : null;
                                             j.date && date ? date.textContent = j.date : null;
                                         } else {
-                                            image.innerHTML = "";
-                                            category.textContent = "";
-                                            title.textContent = "";
-                                            date.textContent = "";
+                                            image ? image.innerHTML = "" : null;
+                                            category ? category.textContent = "" : null;
+                                            title ? title.textContent = "" : null;
+                                            price ? price.textContent = "" : null;
+                                            date ? date.textContent = "" : null;
                                         }
                                         c++;
                                     } while(c < children.length);

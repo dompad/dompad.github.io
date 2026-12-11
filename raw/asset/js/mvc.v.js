@@ -130,7 +130,6 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                     if(isLogin) {
                         
                         console.log(121, "Token valid", {isLogin});
-                        //alert(121 + " - " + await github.oauth.verify());
                         
                         var project = dom.body.find('main nav').find('[placeholder="Project Name"]');
                         var link = dom.body.find('main nav').find('[placeholder="Link"]');
@@ -148,10 +147,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                         catch (e) {
                             console.log(e);
                         }
-    
-                        //alert(window.database.dashboard.hasOwnProperty(get[1]));
-                        //if (window.database.dashboard.hasOwnProperty(get[1]) === false) {
-                        //const user = await github.user.get();
+                        
                         try {
                             //alert(get[1] + "/" + get[2])
                             var json = 0 > 1 ? await github.repos.contents({
@@ -432,7 +428,6 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             resolve(route);
     
                         }
-                        //resolve(route);
     
                         if (get.length > 3) {
                             
@@ -1412,7 +1407,8 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                                     }
                                                     d++;
                                                 } while (d < dimensions.length);
-                                            } else {
+                                            } 
+                                            else {
                                                 vp.find('[data-after="Traits"]').closest('box').setAttribute("css-display", "none");
                                             }
     
@@ -2343,6 +2339,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                 } while(c < commits.length)
                             }
                         }
+                        resolve(route);
                         
                     } 
                     else {
