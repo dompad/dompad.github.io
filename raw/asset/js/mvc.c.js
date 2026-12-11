@@ -728,6 +728,12 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                 $(clone.all("[data-name='date']")).html("");
             }
 
+            if(clone.all("img[src]").length > 0) {
+                clone.all("img[src]").forEach(img => {
+                    img.dataset.src = img.src;
+                })
+            }
+
             //clone.setAttribute('focus', tagName);
             //$(clone.all('text')).attr('contenteditable', true);
             const shadow = selected.attachShadow({mode: 'open'});
