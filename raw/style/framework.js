@@ -939,6 +939,26 @@ tools.box.flexDirection = function(target) {
     console.log(352, 'tools.box.flexDirection', {target, toolset, selected, host, style, sheet});
     sheet.replaceWith(style);    
 }
+tools.box.alignItems = function(target) {
+    var toolset = target.closest('[data-mode]');
+    var selected = toolset.selected;
+    var host = selected.getRootNode();
+    var value = target.closest("[data-value]");
+    if(value) {
+        if(value.dataset.value === "") {
+            selected.find("section").removeAttribute("css-align-items");
+        } else {
+            selected.find("section").setAttribute("css-align-items", value.dataset.value);
+        }
+        value.parentNode.previousElementSibling.find('[name="align-items"]').textContent = value.dataset.value;
+    } else {
+        selected.find("section").removeAttribute("css-align-items");
+    }
+    var style = framework.css.render(host);
+    var sheet = host.lastElementChild.previousElementSibling;
+    console.log(352, 'tools.box.alignItems', {target, toolset, selected, host, style, sheet});
+    sheet.replaceWith(style);    
+}
 tools.box.justifyContent = function(target) {
     var toolset = target.closest('[data-mode]');
     var selected = toolset.selected;

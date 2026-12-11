@@ -194,6 +194,7 @@ framework.builder.update = async function(target) {
             var display = selected.getAttribute("css-display");
             var flex = selected.getAttribute("css-flex");
             var flexDirection = selected.find("section").getAttribute("css-flex-direction");
+            var alignItems = selected.find("section").getAttribute("css-align-items");
             var justifyContent = selected.find("section").getAttribute("css-justify-content");
             var gap = selected.find("section").getAttribute("css-gap");
             var margin = selected.getAttribute("css-margin");
@@ -210,6 +211,7 @@ framework.builder.update = async function(target) {
             toolset.find('text[name="display"]').textContent = display;
             toolset.find('input[name="flex"]').value = flex;
             toolset.find('text[name="flex-direction"]').textContent = flexDirection;
+            toolset.find('text[name="align-items"]').textContent = alignItems;
             toolset.find('text[name="justify-content"]').textContent = justifyContent;
             toolset.find('input[name="gap"]').value = gap;
             toolset.find('input[name="margin"]').value = margin;
@@ -306,7 +308,7 @@ framework.builder.update = async function(target) {
             toolset.removeAttribute('css-display');
             toolset.selected = selected;
 
-            var src = selected.find("img").getAttribute("src");           
+            var src = selected.find("img") ? selected.find("img").getAttribute("data-src") : null;
             var height = selected.getAttribute("css-height");
             var width = selected.getAttribute("css-width");
             var aspectRatio = selected.getAttribute("css-aspect-ratio");
