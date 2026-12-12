@@ -2522,7 +2522,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             if(tld === "localhost") {
                                 var src = ("https://" + get[1] + ".dompad.localhost").toLowerCase();
                             } else {
-                                var src = ("https://" + get[1] + "=dompad.pages.dev").toLowerCase();
+                                var src = ("https://" + get[1] + "-dompad.pages.dev").toLowerCase();
                             }
                             iframe.src = src;
                             function presize() {
