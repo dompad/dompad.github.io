@@ -2470,9 +2470,9 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             var type = mime.split('/')[0]
             if (["audio", "image", "video"].includes(type)) {
                 type === "image" ? type = "photo" : null;
-                GET.length > 4 ? null : await ('/dashboard/:get/media/' + type).router();
+                GET.length > 4 ? null : await ('/dashboard/:get/:get/media/' + type).router();
                 //.then(()=>{
-                var vp = dom.body.find('[data-page="/dashboard/*/media/' + type + '"]');
+                var vp = dom.body.find('[data-page="/dashboard/*/*/media/' + type + '"]');
                 if (type === "audio") {
                     var column = vp.find('.gg-play-button').closest('box').find('column');
                     var audio = document.createElement('audio');

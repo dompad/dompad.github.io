@@ -686,6 +686,7 @@ function getMime(ext) {
     return false;
 }
 function lazyLoad(images, vp) {
+    console.log(689, {vp});
     if (images.length > 0) {
         var doc = images[0].ownerDocument;
         var win = doc.defaultView;
@@ -699,45 +700,22 @@ function lazyLoad(images, vp) {
                         var img = lazyImage.find('[data-src]');
                         var src = img.dataset.src;
                         var href = src;
-                        if (is.iframe(window)) {
-                            if (!src.includes("://")) {
-                                var user = await github.user.get();
-                                var c = await github.repos.contents({
-                                    owner: user.login,
-                                    path: "/" + src,
-                                    repo: win.parent.GET[1]
-                                }, {});
-                                var b = await github.database.blobs({
-                                    owner: user.login,
-                                    repo: win.parent.GET[1],
-                                    sha: c.sha
-                                });
-                                console.log(390, {
-                                    b,
-                                    c
-                                });
-                                var b64 = b.content;
-
-                                var arr = c.name.split('.');
-                                const ext = arr[arr.length - 1];
-                                var mime = getMime(ext);
-
-                                var href = "data:" + mime + ";base64," + b64;
-                                console.log(391, {
-                                    href
-                                });
-                            }
-                        }
                         lazyImage.removeAttribute('[data-src]');
                         lazyImageObserver.unobserve(lazyImage);
                         img.src = href;
                     }
                 });
-            }
+            }, {root: null, thresholds: [0]}
             );
             lazyImages.forEach(function(lazyImage) {
                 lazyImageObserver.observe(lazyImage.parentNode);
             });
+            function observeInShadowRoot(root, selector, observer) {
+                const targets = root.querySelectorAll(selector);
+                console.log(715, {targets});
+                targets.forEach(el => observer.observe(el.parentNode));
+            }
+            observeInShadowRoot(vp.shadowRoot, '[data-src]', lazyImageObserver);
         }
     }
 }

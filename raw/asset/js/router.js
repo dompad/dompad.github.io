@@ -535,6 +535,11 @@ async function viewPage(vp) {
                         block.removeAttribute("focus");
                         $(block.all('[focus]')).removeAttr("focus");
 
+                        if(block.all("img[data-src]").length > 0) {
+                            block.all("img[data-src]").forEach(img => {
+                                img.src = img.dataset.src;
+                            })
+                        }
                         
                         var host = empty.find('.host');
                         const shadow = host.attachShadow({mode: 'open'});
