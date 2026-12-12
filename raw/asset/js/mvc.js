@@ -223,17 +223,16 @@ window.mvc.m ? null : (window.mvc.m = model = {
                                     picture.innerHTML = image.outerHTML;
                                     
                                     //image && post.images ? image.src = post.images[0] : null;
-    
-                                    elem.dataset.display = "flex";
+                                    
                                     elem.dataset.href = "/shop/merch/" + post.slug;
     
-                                    var date = elem.find('[data-value="post.date"], [placeholder="Date"]');
+                                    var date = elem.find('[data-name="date"]');
                                     date && post.date ? date.textContent = post.date : null;
     
-                                    var title = elem.find('[data-value="post.title"], [placeholder="Title"]');
+                                    var title = elem.find('[data-name="title"]');
                                     title && post.title ? title.textContent = post.title : null;
     
-                                    var description = elem.find('[data-value="post.description"], [placeholder="Description"]');
+                                    var description = elem.find('[data-name="description"]');
                                     description && post.description ? description.textContent = post.description : null;
     
                                     var pricing = elem.find('[data-name="price"]');
@@ -547,7 +546,7 @@ window.mvc.m ? null : (window.mvc.m = model = {
                 }
             }
             
-            console.log(533, html);
+            //console.log(533, html);
             return html;
         }
     }

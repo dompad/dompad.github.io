@@ -425,11 +425,11 @@ window.rout.es = function getRoot() {
         });
         root = paths.page ? paths.page.stringExists(arr) : null;
         //root = arr.includes(paths.page) ? paths.page : null;
-        console.log(416, {
+        0 > 1 ? console.log(416, {
             page: paths.page,
             arr,
             root
-        });
+        }) : null;
     }
     return root;
 }
