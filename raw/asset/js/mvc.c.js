@@ -4083,7 +4083,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     var str0 = JSON.stringify(rows, null, 4);
 
                     var str1 = JSON.stringify(row, null, 4);
-                } else {
+                } 
+                else {
                     try {
                         var data = await github.repos.contents({
                             owner: GET[1],
@@ -4126,7 +4127,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                         if (json.length > 0) {
                             var js = 0;
                             do {
-                                if (json[js].slug === GET[4]) {
+                                if (json[js].slug === GET[5]) {
                                     var exists = true;
                                     json[js] = row;
                                 } else {}
@@ -4166,7 +4167,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                         content: str1,
                         path: "raw/merch/" + GET[5] + "/" + GET[6] + "/merch.json"
                     }];
-                } else {
+                } 
+                else {
                     var array = [{
                         content: str,
                         path: "raw/merch/merch.json"

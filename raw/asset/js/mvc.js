@@ -48,29 +48,69 @@ window.mvc.m ? null : (window.mvc.m = model = {
                 var pst = id.split(":")[1];
                 if(pre === "slug") {
                     var slug = route.GOT[pst];
-                    try {
-                        var htm = await ajax('raw/posts/' + slug + '/index.html');
-                        var doc = new DOMParser().parseFromString(htm, "text/html");
-                        
-                        var body = doc.body;                        
-                        var title = doc.head.find("title") ? doc.head.find("title").textContent : null;
-                        var description = doc.head.find('[name="description"]') ? doc.head.find('[name="description"]').content : null;
-                        var picture = doc.head.find('[name="image"]') ? doc.head.find('[name="image"]').content : null;
-                        console.log(59, {body, title, description, picture});
-                        
-                        title && feed.find("[data-name='title']") ? feed.find("[data-name='title']").textContent = title : null;
-                        description && feed.find("[data-name='description']") ? feed.find("[data-name='description']").textContent = description : null;
-                        body && feed.find("[data-name='body']") ? feed.find("[data-name='body']").innerHTML = body.innerHTML : null;
-                        if(picture && feed.find("[data-name='image']")) {
-                            var el = document.createElement("img");
-                            el.src = picture;
-                            feed.find("[data-name='image']").innerHTML = el.outerHTML;
+                    if(media === "posts") {
+                        try {
+                            var htm = await ajax('raw/posts/' + slug + '/index.html');
+                            var doc = new DOMParser().parseFromString(htm, "text/html");
+                            
+                            var body = doc.body;                        
+                            var title = doc.head.find("title") ? doc.head.find("title").textContent : null;
+                            var description = doc.head.find('[name="description"]') ? doc.head.find('[name="description"]').content : null;
+                            var picture = doc.head.find('[name="image"]') ? doc.head.find('[name="image"]').content : null;
+                            console.log(59, {body, title, description, picture});
+                            
+                            title && feed.find("[data-name='title']") ? feed.find("[data-name='title']").textContent = title : null;
+                            description && feed.find("[data-name='description']") ? feed.find("[data-name='description']").textContent = description : null;
+                            body && feed.find("[data-name='body']") ? feed.find("[data-name='body']").innerHTML = body.innerHTML : null;
+                            if(picture && feed.find("[data-name='image']")) {
+                                var el = document.createElement("img");
+                                el.src = picture;
+                                feed.find("[data-name='image']").innerHTML = el.outerHTML;
+                            }
+                            
+                            console.log(70, {doc, body, title, description, picture});
+                            var html = feed.outerHTML;
+                        } 
+                        catch (e) {
+                            console.log(e);
                         }
-                        
-                        console.log(70, {doc, body, title, description, picture});
-                        var html = feed.outerHTML;
-                    } catch (e) {
-                        console.log(e);
+                    }
+                    else if(media === "merch") {
+                        try {
+                            var json = JSON.parse(await ajax('/raw/merch/' + slug + '/merch.json'));
+                                                   
+                            var title = json[0].title;
+                            var description = json[0].description;
+                            var picture = json[0].images[0];
+                            console.log(59, {json, feed}, {title, description, picture});
+                            
+                            title && feed.find("[data-name='title']") ? feed.find("[data-name='title']").textContent = title : null;
+                            description && feed.find("[data-name='description']") ? feed.find("[data-name='description']").textContent = description : null;
+                            if(picture && feed.find("[data-name='image']")) {
+                                var el = document.createElement("img");
+                                el.src = picture;
+                                feed.find("[data-name='image']").innerHTML = el.outerHTML;
+                            }
+
+                            var pricing = feed.find('[data-name="price"]');
+                            var prices = json[0].pricing;
+                            console.log(75, {prices, title});
+                            if (prices.length > 1) {
+                                console.log(250, title, {pricing, prices});
+                                var ListPrice = "299.99";
+                                var SalePrice = "399.99";
+                                pricing.textContent = '$' + ListPrice + (SalePrice ? ' - $' + SalePrice : '');
+                            } else {
+                                console.log(256, title, {pricing, prices});
+                                pricing.textContent = '$' + prices.ListPrice;
+                            }    
+                            
+                            console.log(70, {doc, body, title, description, picture});
+                            var html = feed.innerHTML;
+                        } 
+                        catch (e) {
+                            console.log(e);
+                        }
                     }
                 }
             } 

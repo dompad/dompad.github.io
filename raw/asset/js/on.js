@@ -593,7 +593,6 @@ window.on.key.up = {};
 window.on.key.up.auto = {
     size: (target)=>{
         target.style.height = 0;
-        console.log(window.getComputedStyle(target));
         target.style.height = (target.scrollHeight - parseFloat(window.getComputedStyle(target).paddingBottom, 10) - parseFloat(window.getComputedStyle(target).paddingTop, 10)) + "px";
     }
     ,
