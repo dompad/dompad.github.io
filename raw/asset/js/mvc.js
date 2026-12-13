@@ -224,7 +224,22 @@ window.mvc.m ? null : (window.mvc.m = model = {
                                     
                                     //image && post.images ? image.src = post.images[0] : null;
                                     
-                                    elem.dataset.href = "/shop/merch/" + post.slug;
+                                    var href = elem.getAttribute("data-name") === "href" ? elem : elem.find('[data-name="href"]');
+                                    //elem.dataset.href = "/shop/merch/" + post.slug;                                    
+                                    if(href) {
+                                        var dir = rout.ed.dir(href.dataset.value);
+                                        var hrf = [];
+                                        dir.forEach(d => {
+                                            if(d.startsWith(":")) {
+                                                var val = d.split(":")[1];
+                                                var v = post[val];
+                                            } else {
+                                                var v = d;
+                                            }
+                                            hrf.push(v);
+                                        });
+                                        href.dataset.href = "/" + hrf.join("/");
+                                    }
     
                                     var date = elem.find('[data-name="date"]');
                                     date && post.date ? date.textContent = post.date : null;
