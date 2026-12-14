@@ -567,11 +567,12 @@ async function viewPage(vp) {
                 cssgg.setAttribute("rel", "stylesheet");
                 cssgg.setAttribute("href", host + "/raw/asset/css/gg.css");
     
-                const build = document.createElement("link");
-                build.setAttribute("rel", "stylesheet");
-                build.setAttribute("href", "/raw/style" + (rout.es() === "/" ? "/" : rout.es().replace("*", "_") + "/") + "page.css");
-    
-                vp.shadowRoot.prepend(build);
+                //const build = document.createElement("link");
+                //build.setAttribute("rel", "stylesheet");
+                //build.setAttribute("href", "/raw/style" + (rout.es() === "/" ? "/" : rout.es().replace("*", "_") + "/") + "page.css");
+                
+                vp.shadowRoot.prepend(framework.css.render(vp.shadowRoot));    
+                //vp.shadowRoot.prepend(build);
                 vp.shadowRoot.prepend(cssgg);
                 vp.shadowRoot.prepend(reset);
                 //alert('Inserting Page HTML');
