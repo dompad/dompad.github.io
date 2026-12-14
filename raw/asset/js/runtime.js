@@ -95,21 +95,10 @@ async function init() {
         press: on.touch.press,
         tap: on.touch.tap
     };
-    dom.body.addEventListener("pointerup", function(e) {
-        if(e.button === 0) {
-            if (window.touch.ing === false) {
-                on.touch.tap(e);
-                //console.log(e.type,window.touch.ing);
-            } else {
-                window.touch.ing = false;
-                //console.log(e.type,window.touch.ing);
-            }
-        }
-    });
     dom.body.addEventListener("touchstart", function(e) {
         window.touch.ing = true;
-        touch.handler(event);
-        //console.log(e.type);
+        touch.handler(e);
+        console.log(e.type, e.composedPath());
     }, {
         passive: true
     });
@@ -119,8 +108,8 @@ async function init() {
     dom.body.addEventListener("touchcancel", touch.handler, false);
     dom.body.addEventListener("touchend", function(e) {
         //window.touch.ing = false;
-        touch.handler(event);
-        //console.log(e.type);
+        touch.handler(e);
+        console.log(e.type, e.composedPath());
     });
     
     window.onpopstate = (event)=>{
@@ -149,17 +138,6 @@ async function init() {
             super();
             this.attachShadow({
                 mode: 'open'
-            });
-            this.shadowRoot.addEventListener("pointerup", function(e) {
-                if(e.button === 0) {
-                    if (window.touch.ing === false) {
-                        on.touch.tap(e);
-                        console.log(e.type,window.touch.ing);
-                    } else {
-                        window.touch.ing = false;
-                        //console.log(e.type,window.touch.ing);
-                    }
-                }
             });
         }
     }
@@ -231,12 +209,12 @@ framework.css.render = (host) => {
     const style = document.createElement('style');
     style.type = 'text/css';
     style.innerHTML = stylesheet;
-    console.log(163, {
+    0 > 1 ? console.log(163, {
         rules,
         stylesheet,
         unique,
         sorted
-    });
+    }) : null;
     return style
     function sortCssWithMediaQueriesLast(cssRules) {
         if (!Array.isArray(cssRules)) {

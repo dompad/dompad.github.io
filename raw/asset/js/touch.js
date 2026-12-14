@@ -25,6 +25,8 @@ window.touch = {
     },
     handler: (e,event=e,type=event.type)=>{
         var changedTouches = e.changedTouches[0];
+        var target = event.composedPath().length > 0 ? event.composedPath()[0] : event.target;
+        console.log(29, {target});
         if (type === "touchstart") {
             touch.local.drag.initialX = changedTouches.clientX - touch.local.drag.xOffset;
             touch.local.drag.initialY = changedTouches.clientY - touch.local.drag.yOffset
@@ -49,13 +51,13 @@ window.touch = {
                 clearTimeout(touch.local.dbl);
                 touch.local.dbl = null;
                 touch.local.type = 'dbltap';
-                touch.events[touch.local.type](event);
+                touch.events[touch.local.type](event,target);
             } else {
                 touch.local.type = 'press';
                 touch.local.dbl = setTimeout(()=>{
                     touch.local.dbl = null;
                     touch.local.type = touch.local.type ? touch.local.type : 'tap';
-                    touch.events[touch.local.type](event);
+                    touch.events[touch.local.type](event,target);
                 }
                 , 300);
             }
@@ -68,7 +70,7 @@ window.touch = {
             touch.local.dbl = null;
             touch.local.type = 'drag';
             if ((touch.local.drag.offset.x > touch.local.threshold.drag) || (touch.local.drag.offset.y > touch.local.threshold.drag)) {
-                touch.events[touch.local.type](event);
+                touch.events[touch.local.type](event,target);
             }
         } else if (type === "touchend") {
             touch.local.drag.initialX = touch.local.drag.currentX;
