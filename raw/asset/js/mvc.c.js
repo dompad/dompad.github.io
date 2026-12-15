@@ -2504,6 +2504,16 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             }
         },
 
+        photo: async (target) => {    
+            var vp = dom.body.find('[data-page="/dashboard/*/*/media/photo"]');
+            var img = document.createElement('img');
+            var name = target.closest("ico").previousElementSibling.value;
+            img.className = "height-100pct object-fit-cover position-absolute top-0 width-100pct";
+            img.dataset.filename = name;
+            img.src = name;
+            vp.find('figure').innerHTML = img.outerHTML;
+        },
+        
         remove: target => {
             var column = target.closest('block').find('column');
             var checked = column.all(':checked');
@@ -3219,6 +3229,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             box.firstElementChild.innerHTML = '';
             var input = box.find('input');
             input.insertAdjacentHTML('beforebegin', input.outerHTML);
+            var link = box.find('input[type="text"]');
+            link.value = "";
             input.remove();
         },
 
@@ -3241,7 +3253,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     k++;
                 } while (k < keywords.length)
             }
-            var title = form.find('input[type="text"]').value;
+            var title = form.find('input[name="title"][type="text"]').value;
             var data = {
                 description,
                 photo,
@@ -3259,14 +3271,19 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     slug,
                     title
                 };
+                if(photo.src.startsWith("https://")) {
+                    row.src = photo.src;
+                } else {
+                    row.src = "image." + filename.split('.')[filename.split('.').length - 1];
+                }
                 description ? row.description = description : null;
                 tags ? row.tags = tags : null;
 
                 //MEDIA
                 try {
                     var data = await github.repos.contents({
-                        owner: owner.login,
-                        repo: GET[1],
+                        owner: GET[1],
+                        repo: GET[2],
                         path: "/raw/media/media.json"
                     });
                     var j = JSON.parse(atob(data.content));
@@ -3285,7 +3302,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     if (exists === false) {
                         json.push(row);
                     }
-                } catch (e) {
+                }
+                catch (e) {
                     var j = [];
                     var json = [row];
                 }
@@ -3296,8 +3314,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                 //PHOTO
                 try {
                     var data = await github.repos.contents({
-                        owner: owner.login,
-                        repo: GET[1],
+                        owner: GET[1],
+                        repo: GET[2],
                         path: "/raw/media/photo/photo.json"
                     });
                     var j = JSON.parse(atob(data.content));
@@ -3316,7 +3334,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     if (exists === false) {
                         json.push(row);
                     }
-                } catch (e) {
+                } 
+                catch (e) {
                     var j = [];
                     var json = [row];
                 }
@@ -3327,8 +3346,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                 //PUSH
                 var params = {
                     message: "Add " + title + " to Photos",
-                    repo: GET[1],
-                    owner: owner.login
+                    repo: GET[2],
+                    owner: GET[1]
                 };
                 var array = [{
                     content: str1,
@@ -3348,9 +3367,9 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                 console.log(2452, 'controller.photo.update', "array", {
                     array
                 });
-                github.crud.update(params, array).then(() => {
-                    "/dashboard/:get/media/".router()
-                })
+                0 < 1 ? github.crud.update(params, array).then(() => {
+                    "/dashboard/:get/:get/media/".router()
+                }) : null;
             }
         }
 

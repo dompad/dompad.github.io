@@ -122,12 +122,22 @@
             <picture class="position-relative width-240px">
                 <img class="width-100pct" src="raw/asset/png/astronaut-cloud.png">
             </picture>
-            <box>
+            <box class="background-color-333 color-fff line-height-50px margin-top-20px padding-x-20px position-relative" data-href="/dashboard/:get/:get/media/audio">
                 <section>
-                    <text class="font-size-13px"></text>
+                    <text class="font-size-14px font-weight-bolder">Add New Audio</text>
                 </section>
             </box>
-            <box class="background-color-333 color-fff line-height-50px margin-top-20px padding-x-20px position-relative">
+            <box class="background-color-333 color-fff line-height-50px margin-top-20px padding-x-20px position-relative" data-href="/dashboard/:get/:get/media/photo">
+                <section>
+                    <text class="font-size-14px font-weight-bolder">Add New Photo</text>
+                </section>
+            </box>
+            <box class="background-color-333 color-fff line-height-50px margin-top-20px padding-x-20px position-relative" data-href="/dashboard/:get/:get/media/video">
+                <section>
+                    <text class="font-size-14px font-weight-bolder">Add New Video</text>
+                </section>
+            </box>
+            <box class="background-color-333 color-fff display-none line-height-50px margin-top-20px padding-x-20px position-relative">
                 <label for="file-dashboard-media">
                     <text class="font-size-14px font-weight-bolder">Add New Media</text>
                     <input data-accept="audio/mp3,image/jpeg,video/mp4" id="file-dashboard-media" onchange="on.change.file(event).then(controller.media.import)" type="file">

@@ -426,22 +426,11 @@ window.mvc.m ? null : (window.mvc.m = model = {
                     if (media === "photo") {
                         //var json = await ajax('raw/posts/posts.json')
                         var posts = [];
-                        if (is.iframe(window)) {
-                            var user = await github.user.get();
-                            posts = await github.repos.contents({
-                                owner: user.login,
-                                path: '/raw/media/photo/photo.json',
-                                repo: window.parent.GET[1]
-                            }, {
-                                accept: "application/vnd.github.raw"
-                            });
-                        } else {
-                            try {
-                                posts = JSON.parse(await ajax('/raw/media/photo/photo.json'));
-                            } catch (e) {
-                                console.log(e);
-                            }
-                        }
+                        try {
+                            posts = JSON.parse(await ajax('/raw/media/photo/photo.json'));
+                        } catch (e) {
+                            console.log(e);
+                        }                        
                         console.log(204, posts);
     
                         if (posts.length > 0) {

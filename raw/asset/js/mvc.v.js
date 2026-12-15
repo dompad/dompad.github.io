@@ -895,11 +895,11 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             
                             if (get[3] === "media") {
     
-                                if (get[3]) {
+                                if (get[4]) {
     
-                                    var vp = dom.body.find('pages[data-page="/dashboard/*/media/' + get[3] + '"]');
+                                    var vp = dom.body.find('pages[data-page="/dashboard/*/*/media/' + get[4] + '"]');
     
-                                    if (get[3] === "audio") {
+                                    if (get[4] === "audio") {
                                         var track = vp.find('[data-value="audio.track"]');
                                         var box = track.closest('box');
                                         var input = box.find('input[type="file"]');
@@ -927,7 +927,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                         on.key.up.auto.size(description)
                                     }
     
-                                    if (get[3] === "photo") {
+                                    if (get[4] === "photo") {
                                         var image = vp.find('[data-value="photo.src"]');
                                         var box = image.closest('box');
                                         var input = box.find('input[type="file"]');
@@ -948,7 +948,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                         on.key.up.auto.size(description)
                                     }
     
-                                    if (get[3] === "video") {
+                                    if (get[4] === "video") {
                                         var image = vp.find('[data-value="video.src"]');
                                         var box = image.closest('box');
                                         var input = box.find('input[type="file"]');
@@ -974,14 +974,15 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                     }
     
                                     if (get[4]) {
-                                        if (get[3] === "audio") {
+                                        
+                                        if (get[4] === "audio") {
     
                                             try {
                                                 var filename = 'image.jpg';
                                                 var src = await github.raw.blob({
-                                                    owner: window.owner.login,
-                                                    resource: "/raw/media/audio/" + get[4] + "/" + filename,
-                                                    repo: get[1]
+                                                    owner: get[1],
+                                                    resource: "/raw/media/audio/" + get[5] + "/" + filename,
+                                                    repo: get[2]
                                                 });
     
                                                 var img = document.createElement('img');
@@ -997,7 +998,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                                 var filename = 'audio.mp3';
                                                 var src = await github.raw.blob({
                                                     owner: window.owner.login,
-                                                    resource: "/raw/media/audio/" + get[4] + "/" + filename,
+                                                    resource: "/raw/media/audio/" + get[5] + "/" + filename,
                                                     repo: get[1]
                                                 });
     
@@ -1024,9 +1025,9 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                             }
     
                                             var res = await github.repos.contents({
-                                                owner: window.owner.login,
-                                                path: "/raw/media/audio/" + get[4] + "/audio.json",
-                                                repo: get[1]
+                                                owner: get[1],
+                                                path: "/raw/media/audio/" + get[5] + "/audio.json",
+                                                repo: get[2]
                                             }, {
                                                 accept: "application/vnd.github.raw"
                                             });
@@ -1046,49 +1047,57 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                                 } while (t < res.tags.length)
                                             }
     
-                                        } else if (get[3] === "photo") {
-    
-                                            try {
-                                                var filename = 'image.jpg';
-                                                var src = await github.raw.blob({
-                                                    owner: window.owner.login,
-                                                    resource: "/raw/media/photo/" + get[4] + "/" + filename,
-                                                    repo: get[1]
+                                        } 
+                                            
+                                        else if (get[4] === "photo") {
+
+                                            if(get[5]) {
+                                                var res = await github.repos.contents({
+                                                    owner: get[1],
+                                                    path: "/raw/media/photo/" + get[5] + "/photo.json",
+                                                    repo: get[2]
+                                                }, {
+                                                    accept: "application/vnd.github.raw"
                                                 });
-    
-                                                var img = document.createElement('img');
-                                                img.className = "height-100pct object-fit-cover position-absolute top-0 width-100pct";
-                                                img.dataset.filename = filename;
-                                                img.src = src;
-                                                image.innerHTML = img.outerHTML;
-                                            } catch (e) {
-                                                console.log(e);
+        
+                                                try {
+                                                    var src = res.src;
+                                                    if(!src.startsWith("https://")) {
+                                                        var src = await github.raw.blob({
+                                                            owner: get[1],
+                                                            resource: "/raw/media/photo/" + get[5] + "/" + src,
+                                                            repo: get[2]
+                                                        });
+                                                    }
+        
+                                                    var img = document.createElement('img');
+                                                    img.className = "height-100pct object-fit-cover position-absolute top-0 width-100pct";
+                                                    img.dataset.filename = src;
+                                                    img.src = src;
+                                                    image.innerHTML = img.outerHTML;
+                                                } catch (e) {
+                                                    console.log(e);
+                                                }
+        
+                                                res.title ? title.value = res.title : null;
+        
+                                                res.description ? description.value = res.description : null;
+        
+                                                if (res.tags) {
+                                                    var t = 0;
+                                                    do {
+                                                        var tag = res.tags[t];
+                                                        var template = tags.closest('box').find('template').content.firstElementChild.cloneNode(true);
+                                                        template.find('span').textContent = tag;
+                                                        vp.find('[data-after="Tags"]').closest('box').find('flex').lastElementChild.insertAdjacentHTML('beforebegin', template.outerHTML);
+                                                        t++;
+                                                    } while (t < res.tags.length)
+                                                }
                                             }
     
-                                            var res = await github.repos.contents({
-                                                owner: window.owner.login,
-                                                path: "/raw/media/photo/" + get[4] + "/photo.json",
-                                                repo: get[1]
-                                            }, {
-                                                accept: "application/vnd.github.raw"
-                                            });
-    
-                                            res.title ? title.value = res.title : null;
-    
-                                            res.description ? description.value = res.description : null;
-    
-                                            if (res.tags) {
-                                                var t = 0;
-                                                do {
-                                                    var tag = res.tags[t];
-                                                    var template = tags.closest('box').find('template').content.firstElementChild.cloneNode(true);
-                                                    template.find('span').textContent = tag;
-                                                    vp.find('[data-after="Tags"]').closest('box').find('flex').lastElementChild.insertAdjacentHTML('beforebegin', template.outerHTML);
-                                                    t++;
-                                                } while (t < res.tags.length)
-                                            }
-    
-                                        } else if (get[3] === "video") {
+                                        } 
+                                        
+                                        else if (get[3] === "video") {
     
                                             try {
                                                 var filename = 'video.mp4';
@@ -1198,7 +1207,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                                                         card.find('box row n').classList.add('gg-file');
                                                     }
                                                     card.find('[placeholder="Title"]').textContent = title;
-                                                    card.find('[placeholder="Title"]').dataset.href = "/dashboard/:get/media/" + format + "/" + slug + "/";
+                                                    card.find('[placeholder="Title"]').dataset.href = "/dashboard/:get/:get/media/" + format + "/" + slug + "/";
                                                     var src = 0 > 1 ? github.raw.blob({
                                                         owner: window.owner.login,
                                                         repo: get[1],

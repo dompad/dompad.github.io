@@ -3344,7 +3344,7 @@
         width: calc(100% - 20px);
     }
 
-    [css-width="calc(100% - 40px)"] {
+    .width-100pct-minus-40px, [css-width="calc(100% - 40px)"] {
         width: calc(100% - 40px);
     }
 

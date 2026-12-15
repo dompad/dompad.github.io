@@ -32,16 +32,23 @@
         </row>
     </header>
     <block class="-dw480px-margin-10px flex-1 margin-20px">
-        <form class="gap-20px margin-x-auto max-width-100pct width-1280px" data-dw960px-columns="1" data-columns="2" onsubmit="controller.photo.create(event)">
+        <form class="display-flex flex-direction-column gap-20px margin-x-auto max-width-100pct width-1280px" data-dw960px-columns="1" data-columns="2" onsubmit="controller.photo.create(event)">
             <card class="margin-x-auto max-width-100pct width-1280px" data-dw960px-width="480px">
                 <section>
                     <box class="background-color-fff border-0px-solid border-radius-10px height-0 overflow-hidden padding-top-100pct width-100pct">
                         <figure class="height-100pct position-absolute top-0 width-100pct" data-value="photo.src"></figure>
-                        <column class="align-items-center display-flex empty-state flex-direction-column height-100pct justify-content-center position-absolute top-0 width-100pct">
-                            <label for="file-dashboard-media-photo">
+                        <column class="align-items-center display-flex gap-10px empty-state flex-direction-column height-100pct justify-content-center padding-20px position-absolute top-0 width-100pct-minus-40px">
+                            <label class="text-align-center" for="file-dashboard-media-photo">
                                 <text class="background-color-333 color-fff display-block line-height-50px padding-x-20px position-relative">Add New Photo</text>
-                                <input accept="image/jpeg" id="file-dashboard-media-photo" onchange="on.change.file(event).then(controller.media.import)" type="file">
+                                <text class="font-weight-bolder line-height-50px">or</text>
+                                <input accept="image/avif,image/jpeg" id="file-dashboard-media-photo" onchange="on.change.file(event).then(controller.media.import)" type="file">
                             </label>
+                            <flex class="border-1px-solid width-100pct">
+                                <input class="flex-1 line-height-50px padding-x-20px" onkeyup="event.key === 'Enter' ? controller.media.photo(event.target.nextElementSibling) : null" type="text">
+                                <ico class="border-left-1px-solid" data-tap="controller.media.photo(event.target)">
+                                    <n class="gg-chevron-right"></n>
+                                </ico>
+                            </flex>
                         </column>
                         <column class="align-items-center display-flex full-state-subsequent flex-direction-column height-100pct justify-content-center position-absolute top-0 width-100pct">
                             <ico class="background-color-ff3b30 border-radius-50px color-fff v position-absolute right-5px top-5px" data-height="30px" data-tap="controller.photo.clear(event.target)" data-width="30px">
@@ -58,7 +65,7 @@
                             <text class="font-weight-bolder line-height-50px padding-10px text-transform-uppercase">Title</text>
                         </header>
                         <column class="gap-0px">
-                            <input class="font-size-18px height-36px line-height-36px margin-10px" data-value="photo.title" type="text" placeholder="Enter a title">
+                            <input class="font-size-18px height-36px line-height-36px margin-10px" data-value="photo.title" name="title" type="text" placeholder="Enter a title">
                         </column>
                     </box>
                     <box class="background-color-fff border-radius-10px gap-0px overflow-hidden">
