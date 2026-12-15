@@ -100,6 +100,17 @@ async function init() {
         press: on.touch.press,
         tap: on.touch.tap
     };
+    dom.body.addEventListener("pointerup", function(e) {
+        if(e.button === 0) {
+            if (window.touch.ing === false) {
+                on.touch.tap(e, e.composedPath()[0]);
+                //console.log(e.type,window.touch.ing);
+            } else {
+                window.touch.ing = false;
+                //console.log(e.type,window.touch.ing);
+            }
+        }
+    });
     dom.body.addEventListener("touchstart", function(e) {
         window.touch.ing = true;
         touch.handler(e);
