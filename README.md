@@ -6,7 +6,7 @@ The project is designed around a lightweight, client-side web application archit
 
 > **Project status:** domPad is actively being developed and debugged. Features across the dashboard, website runtime, and integrations may continue to change.
 
-Overview
+# Overview
 
 domPad has two related application environments:
 
@@ -31,7 +31,7 @@ The dashboard is organized into seven main modules:
 
 The broader project setup flow is intended to guide a site through onboarding, pages, builder, files, media, posts, merchandising, and deployment.
 
-Technology
+# Technology
 
 The repository currently uses:
 
