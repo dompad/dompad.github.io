@@ -1647,8 +1647,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             ico.lastElementChild.setAttribute('css-display', 'none');
 
             github.repos.update({
-                owner: window.owner.login,
-                repo: GET[1]
+                owner: GET[1],
+                repo: GET[2]
             }, {
                 data: JSON.stringify({
                     is_template: checked
