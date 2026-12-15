@@ -108,7 +108,7 @@ window.github.crud.update = async(params,array)=>{
         do {
             var row = array[b];
             console.log(1245, {row});
-            if (row.content) {
+            //if (row.content) {
                 var res = await github.database.blobs({
                     owner,
                     repo
@@ -122,8 +122,8 @@ window.github.crud.update = async(params,array)=>{
                     console.log(2504, 'github.database.blobs', error, row);
                 }
                 );
-            }
-            console.log(1076, row);
+            //}
+            console.log(1076, row, res);
             tree[b] = {
                 content: row.content,
                 path: row.path,
