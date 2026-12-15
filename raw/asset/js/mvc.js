@@ -438,53 +438,46 @@ window.mvc.m ? null : (window.mvc.m = model = {
                             var p = 0;
                             var html = "";
     
-                            posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
+                            //posts = posts.filter(o=>o.created ? o.created : null).sort((a,b)=>b.created - a.created);
                             console.log(212, posts);
     
                             do {
     
                                 var post = posts[p];
-                                var elem = 0 > 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
-                                //console.log(205, elem, feed);
+                                var elem = 0 < 1 ? feed.children[p] : feed.nextElementSibling.content.firstElementChild.cloneNode(true);
+                                console.log(205, {post, elem, feed});
+
+                                if(elem) {
     
-                                var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
-                                var title = elem.find('[data-value="post.title"]') || elem.find('[placeholder="Title"]');
-                                var description = elem.find('[data-value="post.description"]') || elem.find('[data-value="post.description"]');
-                                var picture = elem.find('[data-value="post.image"]') || elem.find('picture img');
-    
-                                0 > 1 ? console.log(57, {
-                                    title,
-                                    post,
-                                    picture
-                                }) : null;
-    
-                                if (post) {
-                                    feed.dataset.slug && post.slug ? elem.dataset.href = feed.dataset.slug.replace('*', post.slug) : null;
-                                    date && post.date ? (date.textContent = post.date ? date.textContent = mvc.m.date.time(post.date) : date.remove()) : null;
-                                    title && post.title ? title.textContent = post.title : null;
-                                    description && post.description ? description.textContent = post.description : null;
-                                    if (picture && post.image) {
-                                        picture.dataset.src = post.image[0].startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
-                                        picture.src = post.image[0].startsWith('blob:') ? await github.raw.blob({
-                                            owner: user.login,
-                                            resource: '/raw/media/photo/' + post.slug + '/image.jpg',
-                                            repo: window.parent.GET[1]
-                                        }, {
-                                            accept: "application/vnd.github.raw"
-                                        }) : post.image[0];
-                                    } else {
-                                        picture.dataset.src = picture.src = await github.raw.blob({
-                                            owner: user.login,
-                                            resource: '/raw/media/photo/' + post.slug + '/image.jpg',
-                                            repo: window.parent.GET[1]
-                                        }, {
-                                            accept: "application/vnd.github.raw"
-                                        });                                            
+                                    var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
+                                    var title = elem.find('[data-value="post.title"]') || elem.find('[placeholder="Title"]');
+                                    var description = elem.find('[data-value="post.description"]') || elem.find('[data-value="post.description"]');
+                                    var picture = elem.find('[data-value="post.image"]') || elem.find('picture img');
+        
+                                    if (post) {        
+                                        0 < 1 ? console.log(57, {
+                                            title,
+                                            post,
+                                            picture
+                                        }) : null;                                        
+                                        feed.dataset.slug && post.slug ? elem.dataset.href = feed.dataset.slug.replace('*', post.slug) : null;
+                                        date && post.date ? (date.textContent = post.date ? date.textContent = mvc.m.date.time(post.date) : date.remove()) : null;
+                                        title && post.title ? title.textContent = post.title : null;
+                                        description && post.description ? description.textContent = post.description : null;
+                                        if (post.src) {
+                                            //picture.dataset.src = post.image[0].startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
+                                            picture.src = post.src.startsWith('https:') ? post.src : '/raw/media/' + post.format + '/' + post.slug + '/' + post.src;
+                                            html += elem.outerHTML;
+                                        } else {  
+                                            elem.remove();                              
+                                        }
+                                    } 
+                                    else {
+                                        elem.remove();
                                     }
+                                    
                                 }
-    
-                                html += elem.outerHTML;
-    
+                                
                                 p++;
     
                             } while (p < limit);
