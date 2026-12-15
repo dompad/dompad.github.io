@@ -390,8 +390,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             //}
     
                             console.log(498, {
-                                params,
-                                settings
+                                params
                             });
     
                             //alert('Set up your application details.');

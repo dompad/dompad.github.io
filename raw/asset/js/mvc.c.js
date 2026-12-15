@@ -2346,8 +2346,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
 
             try {
                 var res = await github.repos.contents({
-                    owner: owner.login,
-                    repo: GET[1],
+                    owner: GET[1],
+                    repo: GET[2],
                     path: "/raw/media/media.json"
                 }, {
                     accept: "application/vnd.github.raw",
@@ -2375,8 +2375,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                         do {
                             var format = keys[k]
                             var json = await github.repos.contents({
-                                owner: owner.login,
-                                repo: GET[1],
+                                owner: GET[1],
+                                repo: GET[2],
                                 path: "/raw/media/" + format + "/" + format + ".json"
                             }, {
                                 accept: "application/vnd.github.raw",
@@ -2422,8 +2422,8 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             if (0 < 1) {
                 var params = {
                     message: "Delete " + titles + " from Media",
-                    repo: GET[1],
-                    owner: window.owner.login
+                    repo: GET[2],
+                    owner: GET[1]
                 };
                 var array = [{
                     content: JSON.stringify(media, null, 4),
@@ -2460,7 +2460,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
                     params
                 });
                 await github.crud.update(params, array);
-                ('/dashboard/:get/media/').router();
+                ('/dashboard/:get/:get/media/').router();
             }
         },
 
