@@ -72,7 +72,7 @@ async function init() {
     dom.body.addEventListener("pointerup", function(e) {
         if(e.button === 0) {
             if (window.touch.ing === false) {
-                on.touch.tap(e);
+                on.touch.tap(e, e.composedPath()[0]);
                 //console.log(e.type,window.touch.ing);
             } else {
                 window.touch.ing = false;

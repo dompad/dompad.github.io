@@ -253,7 +253,7 @@ window.on.touch = {
 (window.on["touch"]["tap"] = async(event,target)=>{
     //console.log("tap",{iframe:self===top},event.type);
     event.touch = "tap";
-    //console.log(257, 'tap',{event,target});
+    console.log(257, 'tap',{event,target});
 
     target.closest('[data-ignore]') ? null : $("[data-hidden='tap']").attr('css-display', 'none');
 
