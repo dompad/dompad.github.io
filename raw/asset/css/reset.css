@@ -101,6 +101,10 @@
         width: 100%;
     }
 
+    body:has(boot ~ aside) {
+        overflow: hidden;
+    }
+
     @media (prefers-color-scheme: dark) {
         body[data-theme="system"] {
         }

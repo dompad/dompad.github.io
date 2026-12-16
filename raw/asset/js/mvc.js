@@ -1437,8 +1437,7 @@ controller.app.nav = async(type) => {
         var elem = document.querySelectorAll("aside");
         elem.forEach((v,k)=>{
             v.style.zIndex = 123 + (elem.length - k);
-        })
-        dom.body.setAttribute("css-overflow", "hidden");
+        });
     }
 }
 
