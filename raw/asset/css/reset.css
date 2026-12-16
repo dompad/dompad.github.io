@@ -71,6 +71,13 @@
     }
 }
 
+/*CSS*/
+@media screen {
+    [css-overflow="hidden"] {
+        overflow: hidden;
+    }
+}
+
 /*SHELL*/
 @media screen {
     html, body {

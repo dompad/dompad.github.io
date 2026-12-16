@@ -1399,6 +1399,49 @@ controller.account.login = (event)=>{
     event.preventDefault();
 }
 
+controller.app = {};
+controller.app.nav = async(type) => {
+    if(type === 1) {
+        var ppp = document.createElement("aside");
+        
+        try {
+            var pages = JSON.parse(await ajax("/raw/pages/pages.json"));
+            var host = window.location.host;
+            var dmns = host.split(".");
+            var tld = dmns[dmns.length - 1];
+            var hostname = tld === "localhost" ? "https://dompad.localhost" : "https://dompad.pages.dev";
+            var template = hostname + "/raw/asset/html/nav/nav.1.html";
+            var html = await ajax(template);
+            var doc = new DOMParser().parseFromString(html, "text/html");
+            var body = doc.body;
+            var feed = body.find("#section-pages");
+            if(pages.length > 0) {
+                var p = 0;
+                do {
+                    var box = body.find("template").content.firstElementChild.cloneNode(true);
+                    box.dataset.href = pages[p].slug;
+                    box.find("[data-name='title']").textContent = pages[p].title;
+                    feed.append(box);
+                    p++;
+                } while(p < pages.length)
+            }            
+            var css = framework.css.render(body);
+            console.log(1409, {pages, doc, body, css});
+            ppp.innerHTML = body.innerHTML;
+            ppp.prepend(css);
+        } catch(e) {
+            console.log(1429, 'error', e);
+        }        
+        
+        byId('boot').insertAdjacentHTML('afterend', ppp.outerHTML);
+        var elem = document.querySelectorAll("aside");
+        elem.forEach((v,k)=>{
+            v.style.zIndex = 123 + (elem.length - k);
+        })
+        dom.body.setAttribute("css-overflow", "hidden");
+    }
+}
+
 controller.cart = {};
 controller.cart.checkout = async(target)=>{
     ('/cart/checkout').router();
