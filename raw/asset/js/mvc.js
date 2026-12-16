@@ -452,7 +452,7 @@ window.mvc.m ? null : (window.mvc.m = model = {
                                     var date = elem.find('[data-value="post.date"]') || elem.find('[placeholder="Date"]');
                                     var title = elem.find('[data-value="post.title"]') || elem.find('[placeholder="Title"]');
                                     var description = elem.find('[data-value="post.description"]') || elem.find('[data-value="post.description"]');
-                                    var picture = elem.find('[data-value="post.image"]') || elem.find('picture img');
+                                    var picture = elem.find('[data-name="image"]') || elem.find('picture img');
         
                                     if (post) {        
                                         0 < 1 ? console.log(57, {
@@ -466,7 +466,9 @@ window.mvc.m ? null : (window.mvc.m = model = {
                                         description && post.description ? description.textContent = post.description : null;
                                         if (post.src) {
                                             //picture.dataset.src = post.image[0].startsWith('blob:') ? 'raw/posts/' + post.slug + '/image.jpeg' : null;
-                                            picture.src = post.src.startsWith('https:') ? post.src : '/raw/media/' + post.format + '/' + post.slug + '/' + post.src;
+                                            var el = document.createElement("img");
+                                            el.src = post.src.startsWith('https:') ? post.src : '/raw/media/' + post.format + '/' + post.slug + '/' + post.src;
+                                            picture.innerHTML = el.outerHTML;
                                             html += elem.outerHTML;
                                         } else {  
                                             elem.remove();                              
