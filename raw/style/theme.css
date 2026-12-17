@@ -3300,6 +3300,10 @@
         width: calc(100% - 320px);
     }
 
+    [css-width="calc(100% - 100px)"] {
+        width: calc(100% - 100px);
+    }
+
     [css-width="calc(100% - 40px)"] {
         width: calc(100% - 40px);
     }
