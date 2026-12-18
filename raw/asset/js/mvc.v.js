@@ -2523,7 +2523,18 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
 
                     if (get.length > 2) {
 
-                        if (get[2] === "preview") {
+                        if(get[2] === "install") {
+                            
+                            var vp = dom.body.find('[data-page="' + route.page + '"]');
+                            vp.find('[data-name="title"]').textContent = get[1];
+                            var el = document.createElement("img");
+                            el.src = "/raw/asset/png/template/template." + get[1] + ".png";
+                            vp.find('[data-name="image"]').innerHTML = el.outerHTML;
+                            resolve(route);
+                            
+                        }
+                        
+                        else if (get[2] === "preview") {
                             var vp = dom.body.find('[data-page="' + route.page + '"]');
                             var iframe = vp.find('iframe');
                             var dmn = window.location.hostname.split(".");
@@ -2579,7 +2590,6 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             el.src = "/raw/asset/png/template/template." + row.name + ".png";
                             vp.find("[data-name='image']").innerHTML = el.outerHTML;
                         }
-                    
                         ajax("/raw/asset/json/templates.json").then(json=>{
                             var rows = JSON.parse(json).filter(e => e.name !== name);
                             var data = pickRandomRows(rows, 3);
@@ -2646,7 +2656,9 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
 
                 }
                 resolve(route)
-            } 
+            
+                
+            }
             else if (root === "marketplace") {
                 if (github.oauth.verify()) {
                     const settings = {};
