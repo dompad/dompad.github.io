@@ -1,17 +1,33 @@
-<form class="background-color-fff display-block height-100pct overflow-x-hidden width-100pct" onsubmit="controller.setup.app(event)">
+<form class="background-color-fff display-block height-100pct overflow-x-hidden width-100pct" onsubmit="controller.setup.template(event)">
     <header class="line-height-50px position-fixed top-0 width-100pct z-index-5" data-fetch="raw/asset/html/template/template.header.html"></header>
     <block class="align-items-center justify-content-center margin-x-auto overflow-x-hidden margin-bottom-120px margin-top-120px" css-min-height="calc(100vh - 240px)">
         <column>
             <card></card>
             <card class="empty-state">
-                <header>
-                    <box class="padding-20px text-align-center">
-                        <column>
-                            <text class="font-size-24px font-weight-bolder text-transform-capitalize" data-name="title"></text>
-                        </column>
+                <header class="display-flex flex-direction-row">
+                    <box data-href="/design/:get">
+                        <section>
+                            <ico>
+                                <n class="gg-info"></n>
+                            </ico>
+                        </section>
+                    </box>
+                    <box class="line-height-50px">
+                        <row class="align-items-center font-weight-bolder font-size-24px">
+                            <text data-name="template_owner"></text>
+                            <text>/</text>
+                            <text data-name="title"></text>
+                        </row>
+                    </box>
+                    <box class="margin-left-auto" data-href="/design/:get/preview">
+                        <section>
+                            <ico>
+                                <n class="gg-eye"></n>
+                            </ico>
+                        </section>
                     </box>
                 </header>
-                <section>
+                <section class="display-flex flex-direction-column gap-20px">
                     <box>
                         <section>
                             <picture class="margin-auto width-480px" css-aspect-ratio="16 / 9" data-name="image"></picture>
@@ -20,8 +36,11 @@
                     <box class="border-1px-solid border-color-bbb border-radius-10px height-50px margin-top-20px margin-bottom-20px" css-box-shadow="0 1px 6px rgb(32 33 36 / 28%)">
                         <text class="background-color-fff color-bbb height-18px line-height-18px margin-x-10px padding-x-10px position-absolute" css-transform="translate3d(0,-50%,0)">Domain</text>
                         <row class="height-100pct left-0 position-absolute right-0 top-0 width-100pct">
-                            <input class="flex-grow-1 height-50px padding-x-20px" onkeydown="on.key.down.setup.app(event)" onkeyup="on.key.up.setup.app(event)" type="text">
-                            <input type="submit">
+                            <input class="flex-grow-1 height-50px padding-left-20px" name="name" type="text">
+                            <ico data-tap="event.target.closest('ico').find('input').click()">
+                                <n class="gg-chevron-right"></n>
+                                <input type="submit">
+                            </ico>
                         </row>
                     </box>
                 </section>

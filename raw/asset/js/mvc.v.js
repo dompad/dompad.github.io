@@ -2526,6 +2526,17 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                         if(get[2] === "install") {
                             
                             var vp = dom.body.find('[data-page="' + route.page + '"]');
+                            try {
+                                var json = await ajax("/raw/asset/json/templates.json");
+                                var data = JSON.parse(json);
+                                var name = get[1];
+                                var fltr = data.filter(e => e.name === name); 
+                                console.log(2534, fltr);                           
+                                vp.find('[data-name="template_owner"]').textContent = fltr[0].owner.login;
+                            }
+                            catch(e) {
+                                
+                            }
                             vp.find('[data-name="title"]').textContent = get[1];
                             var el = document.createElement("img");
                             el.src = "/raw/asset/png/template/template." + get[1] + ".png";

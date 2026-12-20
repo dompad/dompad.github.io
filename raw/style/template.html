@@ -62,8 +62,9 @@
     <pages class="flex-grow-1 width-100pct" data-page="/design">
         <page class="flex-grow-1" data-fetch="raw/pages/page.design.html" data-page="/design"></page>
         <page class="flex-grow-1" data-fetch="raw/pages/page.design.template.html" data-page="/design/*"></page>
-        <page class="flex-grow-1" data-fetch="raw/pages/page.design.template.install.html" data-page="/design/*/install"></page>
+        <page class="-isauth flex-grow-1" data-fetch="raw/pages/page.design.template.install.html" data-page="/design/*/install"></page>
         <page class="flex-grow-1" data-fetch="raw/pages/page.design.template.preview.html" data-page="/design/*/preview"></page>
+        <pages class="-noauth flex-grow-1 min-height-100pct width-100pct" data-fetch="raw/asset/html/template/template.login.html" data-page="/design/*/install"></pages>
     </pages>
     <pages class="flex-grow-1 width-100pct" data-page="/new">
         <page class="-isauth flex-grow-1" data-fetch="raw/pages/page.new.html" data-page="/new"></page>

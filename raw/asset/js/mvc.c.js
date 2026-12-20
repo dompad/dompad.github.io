@@ -5272,6 +5272,16 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             }
         },
 
+        template: async (event) => {
+            event.preventDefault();
+            var target = event.target;
+            var template_repo = GET[1];
+            var template_owner = target.find('[data-name="template_owner"]').textContent;
+            var owner = null;
+            var name = target.find('[name="name"]').value;
+            console.log(5276, { template_owner, template_repo } , { owner, name });
+        },
+
         webmanifest: async (event) => {
             event.preventDefault();
             const form = event.target;
