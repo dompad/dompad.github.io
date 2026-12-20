@@ -5277,7 +5277,7 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             var target = event.target;
             var template_repo = GET[1];
             var template_owner = target.find('[data-name="template_owner"]').textContent;
-            var owner = null;
+            var owner = target.find('[name="owner"]:checked').nextElementSibling.nextElementSibling.textContent;
             var name = target.find('[name="name"]').value;
             console.log(5276, { template_owner, template_repo } , { owner, name });
         },

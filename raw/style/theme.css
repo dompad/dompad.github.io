@@ -769,7 +769,7 @@
         color: #ff3b30;
     }
 
-    :checked + .-checked-color-005cc8 {
+    :checked ~ .-checked-color-005cc8 {
         color: #005cc8;
     }
 
