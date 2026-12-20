@@ -2500,7 +2500,7 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             }
                             0 < 1 ? github.user.orgs({
                                 query: {
-                                    per_page: 60
+                                    per_page: 100
                                 }
                             }, {
                                 cache: "reload"
@@ -2541,6 +2541,28 @@ window.mvc.v ? null : (window.mvc.v = view = function(route) {
                             var el = document.createElement("img");
                             el.src = "/raw/asset/png/template/template." + get[1] + ".png";
                             vp.find('[data-name="image"]').innerHTML = el.outerHTML;
+
+                            var user = await github.user.get();
+                            vp.find('[data-name="owner"]').textContent = user.login;
+
+                            var orgs = await github.user.orgs({
+                                query: {
+                                    per_page: 100
+                                }
+                            }, {
+                                cache: "reload"
+                            });
+                            if(orgs) {
+                                console.log(2553, {orgs});
+                                var o = 0;
+                                do {
+                                    var clone = vp.find("template").content.firstElementChild.cloneNode(true);
+                                    clone.find("span").textContent = orgs[o].login;
+                                    vp.find("template").previousElementSibling.append(clone);
+                                    o++;
+                                } while(o < orgs.length);
+                            }
+                            
                             resolve(route);
                             
                         }
