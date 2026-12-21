@@ -5280,6 +5280,18 @@ window.mvc.c ? null : (window.mvc.c = controller = {
             var owner = target.find('[name="owner"]:checked').nextElementSibling.nextElementSibling.textContent;
             var name = target.find('[name="name"]').value;
             console.log(5276, { template_owner, template_repo } , { owner, name });
+            github.repos.generate({
+                template_owner,
+                template_repo
+            }, {
+                data: JSON.stringify({
+                    owner,
+                    name
+                }),
+                dataType: "POST"
+            }).then(() => {
+                ("/dashboard/" + owner).router();
+            })
         },
 
         webmanifest: async (event) => {
