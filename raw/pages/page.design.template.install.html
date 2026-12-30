@@ -52,12 +52,14 @@
                     <box class="border-1px-solid border-color-bbb border-radius-10px height-50px margin-top-20px margin-bottom-20px" css-box-shadow="0 1px 6px rgb(32 33 36 / 28%)">
                         <text class="background-color-fff color-bbb height-18px line-height-18px margin-x-10px padding-x-10px position-absolute" css-transform="translate3d(0,-50%,0)">Domain</text>
                         <row class="height-100pct left-0 position-absolute right-0 top-0 width-100pct">
-                            <input class="flex-grow-1 height-50px padding-left-20px" name="name" type="text">
-                            <ico data-tap="event.target.closest('ico').find('input').click()">
-                                <n class="gg-chevron-right"></n>
-                                <input type="submit">
-                            </ico>
+                            <input class="flex-grow-1 height-50px padding-x-20px" name="name" type="text">
                         </row>
+                    </box>
+                    <box class="text-align-right" onclick="event.target.closest('box').querySelector('input').click()">
+                        <section>
+                            <text class="background-color-00a300 border-radius-10px color-fff font-weight-bolder padding-20px">Install Template</text>
+                            <input type="submit">
+                        </section>
                     </box>
                 </section>
             </card>
